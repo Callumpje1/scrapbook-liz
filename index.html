@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scrapbook for Liz</title>
+<meta name="claude:search" content="A book maker for a 70th birthday book of friends. Each friend gets a two-page spread: a photo page and a page with their name, message and a song. You type the texts, add photos that stay in your own browser, pick paper, stone or night pages in a quiet editorial style with a small celestial detail, and save the whole book as a print-ready PDF. Also a memory book, friendship book or photo book editor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@400&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a quiet sage desk; the scrapbook pages are the only colourful thing on it. */
+:root{--bg:#E6EAE0;--surface:#FBFAF6;--ink:#2E2A27;--muted:#66685E;--line:#CFD3C6;--accent:#9A6A12;--accent-ink:#FFFDF7;--danger:#A2372A;
+  --hand:"Cormorant Garamond",Georgia,serif;--body:"Karla",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1E211D;--surface:#292C27;--ink:#ECE9E0;--muted:#A5A89C;--line:#3D4139;--accent:#E3B453;--accent-ink:#231B08;--danger:#F08C7C;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1E211D;--surface:#292C27;--ink:#ECE9E0;--muted:#A5A89C;--line:#3D4139;--accent:#E3B453;--accent-ink:#231B08;--danger:#F08C7C;color-scheme:dark}
+/* Shippori Mincho (SIL Open Font License), cut down to the koki characters */
+@font-face{font-family:"Koki Mincho";src:url(data:font/woff2;base64,d09GMgABAAAAAAVYAA8AAAAACXwAAAUDAAEAAQAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcIAZgAEQRCAqJCIdXATYCJAMKCwoABCAFhCYHIBckGAobugcR1aPvwXx1YBujHv1NJMM+MoqLmBKKxUvPJZtDlH+ca38rEjyPOu19S4bKLTtpD5hounQ7hBUQJgQ3gEYf4IE8LfFsp4Oog/izG5y9NPHw8qyL7As/4QPrbExOIhucD3DJa+FTQADMd+/07oP894FXZaEnstakowatqVC0hdoia3AvWhYYBYrZJotq64ORQLPdPJU+HgIYspMTqd/Qygnw0ABhCACA8Uq9lsYGa6nVGWjW2Ul6UlakAGwE95guDdsbOQK1272balOjw8WgF0tuQADkmfUgNwqwoEMGKITQlL7Fw8OCdq96etMIwyMdy9H7ayFYGoRCACqjWDWe7OqA7ARLAQzNDCwE1ViX5zQIjm9u95cdP8368sDtDt8Vs3SjzMkGUgEbtkRU/b5OV7eOHShBinvte4cdfHfGbR4IkVBqqnxThad7mHjA76KooP/HVzTxXu0hZW5OGAcTfrZNzfB4n/0BMHv7sfJtbdE2E7m/xTaJUJC6993tpGIjguK/1z708C1m9Xva72Zr8phu/+8Yx3CX1x8Wu81NQcVfx7/eLI0OGH/rP0ggFJOilqQ0/7k+BLaM7UMzQVhSgvkvNQYwYBm/GA1gBG429rnwYwN1+yqyUF7hsLGvWs+bEacPmeGPiEuZGX3evdpFytych8fzIo0YHD+3/MDsWP05LE0q4OHpah66SydZRDle73YuyncTB28dqsqHXxWaBKbakYNzaN1wD9LJdjvwIZi9TJrX7lWyiE5ZVDbthHY/vGxoaxnfN6AFSMv6afMHcdKiCWbA7V3hzmKXMzvQlU2f/uW8iey3s1OxbPkZ/LhuRMs0f1dyt91ML04aNOFXnXuQb4YzgnniNux28yr7xUmwQFDRq4YBO4cuPsX/eNaQNDuyCz+9d+65DqLFrMlQK1817vIqcMc9x1Nix5D8w9QrHKqWD5Tz8nXnV+gIa+TdLF7OKHBUeMlstGiHgMKlrPOE0971mJ03WlCjNLF1+J35PPgc9Nkoznz51GKSLmfO5mPHRwk7lGa0y5dXV1rRqinbd/JJ1DzzOe/D4HGVwTIBIkYszcRFnOC1LWAl+FUaaIm3VqLGqEn9KHpX5ZtO1uSnvkan2Rpwatflpn0Vj5VrtVp+krKjhvwMvAs37Si6rNMsIwZ9q9DC5jx9lKReRN7h87IHLCImlEQeltddZhMWNalRGlJi/dG87Cle/H8c709ugLUpj8E2S6iOl2webheY4lP3805zQrCUBPzq9fUibyO5znzrGCygNsFxD+drkmaHdwFS4s490wE0n5nkC6Uq/aG7aW67Z9uLU081/ScHf3pt4XeRr3m2zl1f1DNp6hlSTiqkLjLz9gEABFDZC7+vMAImkrS+eQH4E+BRD6IZAB69Sh30/9b/79pS94GLBYCAXvz/GfTHP7fCpXoqgjwoUZ8YNahCQQTQckLIJJeuKESTA3AGFFrIyRnaIpFHtKIuH2hNSZGibRqKx9ociksP9VheMCUSJ5RMr9PrZl4EmnkSpCDw0KllziQHE3zmJvEUCiuZraoQcCirKqb9iqDmz9ptnIQ8qwq1YJ5tYzynIKCstqkL906qjn3jDxRXGVDqt7rdzvz0OjznBE2aJipKQzG464OGryKDasw4oMqkw4WBiXLxhCGV0i6f1m1NWv2qgyYnwjNcevctyfav/+F8pz+GE+rasiE/JX9yshxJAgAA) format("woff2");unicode-range:U+53E4,U+7A00,U+5E0C}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 var(--body);padding:16px 16px 48px}
+main{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:9px 14px;font-weight:500}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.muted{color:var(--muted);font-size:14px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.top h1{font:500 36px/1 var(--hand);margin:0}
+.top p{margin:4px 0 0}
+.top .acts{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+<header class="top">
+  <div>
+    <h1>Scrapbook for Liz</h1>
+    <p class="muted" id="count">A cover, one spread per friend, and a closing page.</p>
+  </div>
+  <div class="acts">
+    <button id="add" class="primary">Add a friend</button>
+    <button id="arrangeBtn">Rearrange</button>
+    <button id="openExport">Save book as PDF</button>
+  </div>
+</header>
+
+<style>
+.privacy{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted)}
+.privacy b{color:var(--ink)}
+#warn{color:var(--danger);font-size:14px}
+</style>
+<div class="privacy"><span aria-hidden="true">&#128274;</span><span><b>Photos stay on this device.</b> They are kept in this browser only and are never uploaded, so Claude cannot see them. Work on one device, and save a backup file now and then.</span></div>
+<div id="warn" hidden></div>
+
+<style>
+#entries{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity}
+#entries button{flex:none;scroll-snap-align:start;display:flex;gap:8px;align-items:center;max-width:220px;white-space:nowrap}
+#entries button span.n{font-size:12px;color:var(--muted)}
+#entries button span.t{overflow:hidden;text-overflow:ellipsis}
+#entries button[aria-current="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+#entries i{width:10px;height:10px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.2)}
+.tag{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:0 6px;color:var(--muted)}
+</style>
+<nav id="entries" aria-label="Friends in the book"></nav>
+
+<style>
+.work{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:820px){.work{grid-template-columns:minmax(0,1fr)}}
+.form{display:flex;flex-direction:column;gap:12px}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--muted)}
+.form input[type=text],.form textarea{border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:var(--bg);font-weight:400;color:var(--ink);width:100%}
+.form textarea{min-height:150px;resize:vertical}
+.form label.chk{flex-direction:row;align-items:center;gap:8px;font-weight:500;color:var(--ink);font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>label{flex:1 1 130px}
+.styles{display:flex;gap:8px}
+.styles button{flex:1;padding:8px 6px;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:5px}
+.styles button i{width:100%;height:18px;border-radius:4px;border:1px solid rgba(0,0,0,.15)}
+.styles button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.photoBox{border:1px dashed var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.photoBox input[type=range]{width:100%}
+.photoBox .sl{display:grid;grid-template-columns:86px 1fr;gap:8px;align-items:center;font-size:13px;font-weight:500;color:var(--muted)}
+.small{font-size:13px;padding:7px 10px}
+.danger{color:var(--danger)}
+#wc{font-weight:400}
+#linkNote{overflow-wrap:anywhere}
+</style>
+<style>
+.pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:480px){.pages{grid-template-columns:minmax(0,1fr)}}
+.pages canvas{width:100%;height:auto;display:block;border-radius:3px;box-shadow:0 2px 10px rgba(0,0,0,.18);background:#eee}
+.pages figure{margin:0}
+.pages figcaption{font-size:12px;color:var(--muted);margin-top:6px}
+#cPhoto.drag{cursor:grab}
+</style>
+<style>
+.arrange{display:flex;flex-direction:column;gap:10px}
+.arrange h2{font:500 28px/1 var(--hand);margin:0}
+#order{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+#order li{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:var(--bg)}
+#order li.dragging{border-color:var(--accent);box-shadow:0 4px 14px rgba(0,0,0,.2);position:relative;z-index:1}
+#order .grip{touch-action:none;cursor:grab;padding:8px 10px;font-size:18px;line-height:1;border:none;background:none}
+#order .num{width:22px;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}
+#order .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#order i{width:12px;height:12px;border-radius:50%;flex:none;border:1px solid rgba(128,128,128,.5)}
+#order .mv{padding:6px 11px}
+</style>
+<section class="panel arrange" id="arrange" hidden>
+  <h2>Order of the friends</h2>
+  <div class="muted">Drag a row by its handle, or use the arrows. The book and the PDF follow this order; the cover stays first and the closing page last.</div>
+  <ol id="order"></ol>
+  <div><button id="arrangeDone" class="primary">Done</button></div>
+</section>
+
+<section class="work">
+  <div class="panel form" id="form">
+    <label class="chk" id="includeRow" hidden><input type="checkbox" id="f-on"> <span id="l-on">Include in the book</span></label>
+    <div id="styleRow">
+      <div class="muted" style="font-weight:700;font-size:13px;margin-bottom:4px">Paper style</div>
+      <div class="styles" id="styles">
+        <button type="button" data-s="1"><i style="background:#F5F1E8"></i>Paper</button>
+        <button type="button" data-s="2"><i style="background:#D9D4C8"></i>Stone</button>
+        <button type="button" data-s="3"><i style="background:#1C2230"></i>Night</button>
+      </div>
+    </div>
+    <label><span id="l-name">Name</span><input type="text" id="f-name" autocomplete="off"></label>
+    <label><span><span id="l-message">Message</span> <span id="wc"></span></span><textarea id="f-message"></textarea></label>
+    <div class="row" id="sizeRow">
+      <span class="muted" style="font-weight:700;font-size:13px">Message text</span>
+      <button type="button" class="small" id="smaller" aria-label="Smaller message text">A&minus;</button>
+      <button type="button" class="small" id="bigger" aria-label="Larger message text">A+</button>
+      <span class="muted" id="sizeNote"></span>
+    </div>
+    <div class="row" id="songRow">
+      <label><span id="l-song">Song</span><input type="text" id="f-song" autocomplete="off"></label>
+      <label><span id="l-artist">Artist</span><input type="text" id="f-artist" autocomplete="off"></label>
+    </div>
+    <div class="photoBox" id="linkBox" hidden>
+      <label>Spotify playlist link<input type="text" id="f-link" autocomplete="off" inputmode="url" placeholder="https://open.spotify.com/playlist/..."></label>
+      <label>Line next to the code<input type="text" id="f-pl" autocomplete="off" placeholder="For example: all your songs in one playlist"></label>
+      <div class="muted" id="linkNote"></div>
+      <div class="muted">Prefer Spotify's own code, the one with the sound bars? Save it as a picture from Spotify and add it below. It replaces the QR code and stays on this device like the photos.</div>
+    </div>
+    <div class="photoBox" id="photoBox">
+      <div class="row">
+        <button type="button" id="pick">Choose photo</button>
+        <button type="button" class="small danger" id="dropPhoto" hidden>Remove photo</button>
+        <input type="file" id="file" accept="image/*" hidden>
+      </div>
+      <div id="photoCtl" hidden>
+        <div class="sl"><span>Zoom</span><input type="range" id="p-zoom" min="1" max="3" step="0.01" aria-label="Zoom photo"></div>
+        <div class="sl"><span>Left / right</span><input type="range" id="p-x" min="0" max="1" step="0.005" aria-label="Move photo left or right"></div>
+        <div class="sl"><span>Up / down</span><input type="range" id="p-y" min="0" max="1" step="0.005" aria-label="Move photo up or down"></div>
+      </div>
+      <label id="capLabel">Photo caption<input type="text" id="f-caption" autocomplete="off" placeholder="A few words under the photo"></label>
+    </div>
+    <div class="row" id="entryActs">
+      <button type="button" class="small" id="up">Move earlier</button>
+      <button type="button" class="small" id="down">Move later</button>
+      <button type="button" class="small danger" id="del">Delete this friend</button>
+    </div>
+  </div>
+  <div class="pages">
+    <figure><canvas id="cPhoto" aria-label="Page preview"></canvas><figcaption id="capPhoto">Left page</figcaption></figure>
+    <figure id="figMsg"><canvas id="cMsg" aria-label="Message page preview"></canvas><figcaption>Right page</figcaption></figure>
+  </div>
+</section>
+
+<style>
+.export{display:flex;flex-direction:column;gap:12px}
+.export h2{font:500 28px/1 var(--hand);margin:0}
+.export .opts{display:flex;flex-wrap:wrap;gap:16px}
+.export .opts label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--muted)}
+.export select{border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg)}
+.export .chk{flex-direction:row!important;align-items:center;gap:8px!important;font-weight:400!important;color:var(--ink)!important;font-size:14px!important}
+progress{width:100%;height:10px;accent-color:var(--accent)}
+</style>
+<section class="panel export" id="export">
+  <h2>Print and backup</h2>
+  <div class="opts">
+    <label>Page size<select id="x-size"><option value="A5">A5 (148 &times; 210 mm)</option><option value="A4">A4 (210 &times; 297 mm)</option></select></label>
+    <label>Quality<select id="x-dpi"><option value="300">Print, 300 dpi</option><option value="150">Proof, 150 dpi (small file)</option></select></label>
+  </div>
+  <label class="opts chk"><input type="checkbox" id="x-bleed"> Add 3 mm bleed on every side (most print companies ask for this)</label>
+  <label class="opts chk"><input type="checkbox" id="x-blank"> <span id="l-blank">Start with a blank page, so each photo sits left of its message in a bound book</span></label>
+  <div class="row">
+    <button id="makePdf" class="primary">Make PDF</button>
+    <button id="savePdf" hidden>Save PDF</button>
+    <button id="backup">Save backup file</button>
+    <button id="restore">Open backup file</button>
+    <input type="file" id="restoreFile" accept=".json,application/json" hidden>
+  </div>
+  <progress id="prog" max="1" value="0" hidden></progress>
+  <div class="muted" id="status" role="status">The PDF has the cover, two pages per friend in the order shown above, then the closing page. Empty fields and photo slots print blank.</div>
+</section>
+
+</main>
+
+<!-- Cover art: the crane from the family's own vector file, as plain SVG paths. The script draws these same paths onto the cover. -->
+<svg id="craneArt" hidden aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="1418.10 885.71 416.89 979.42">
+<path fill="#EFCEB9" d="M 1539.81 1275.51 C 1540.45 1252.31 1529.21 1229.97 1513.41 1212.98 C 1506.27 1205.31 1497.93 1198.15 1494.34 1188.31 C 1487.87 1170.61 1498.92 1151.51 1511.04 1137.08 C 1547.42 1093.78 1597.77 1062.63 1628.33 1015.04 C 1650.08 981.2 1660.29 941.22 1666.3 901.44 C 1681.96 927.98 1676.31 961.7 1667.23 991.15 C 1674.51 977.13 1681.8 963.11 1689.08 949.09 C 1697.53 978.05 1683.55 1008.31 1669.94 1035.24 C 1680.98 1023.76 1692.02 1012.28 1703.06 1000.8 C 1697.4 1036.79 1691.72 1072.93 1691.51 1109.36 C 1691.34 1138.36 1694.64 1167.42 1692.22 1196.33 C 1687.09 1257.62 1654.93 1316.15 1605.95 1353.35 C 1593.46 1362.83 1579.72 1371.08 1564.54 1375.01 C 1549.37 1378.94 1532.55 1378.21 1518.86 1370.58 C 1501.37 1360.84 1493.73 1339.8 1509.05 1326.53 C 1525.92 1311.93 1539.13 1300.05 1539.81 1275.51 "/>
+<path fill="#4C4B4A" d="M 1600.81 1688.88 C 1600.86 1693.66 1601.24 1699.17 1605.57 1702.5 C 1607.77 1699.35 1607.66 1695.26 1607.49 1691.39 C 1605.79 1653.62 1604.1 1615.85 1602.41 1578.08 C 1602.1 1571.23 1601.79 1564.38 1601.49 1557.54 C 1601.3 1553.38 1600.33 1546.51 1593.82 1546.34 C 1585.61 1546.13 1588.11 1554.71 1588.88 1559.21 C 1591.34 1573.53 1593.46 1587.86 1595.18 1602.2 C 1598.63 1631.14 1600.51 1660.07 1600.81 1688.88 "/>
+<path fill="#4C4B4A" d="M 1731.22 1641.24 C 1734.13 1645.03 1737.74 1649.21 1743.21 1649.27 C 1743.08 1645.43 1740.53 1642.23 1738.07 1639.24 C 1714.05 1610.04 1690.03 1580.85 1666 1551.65 C 1661.65 1546.36 1657.29 1541.06 1652.94 1535.77 C 1650.3 1532.56 1645.39 1527.64 1640.08 1531.42 C 1633.39 1536.18 1640.54 1541.54 1643.86 1544.67 C 1654.42 1554.65 1664.72 1564.84 1674.7 1575.29 C 1694.83 1596.35 1713.7 1618.37 1731.22 1641.24 "/>
+<path fill="#EFCEB9" d="M 1565.86 1543.85 C 1573.27 1554.08 1579.2 1565.35 1586.76 1575.48 C 1590.11 1579.96 1595.87 1584.62 1600.64 1581.72 C 1603.4 1580.03 1604.31 1576.53 1604.99 1573.36 C 1609.19 1553.65 1613.4 1533.93 1617.61 1514.21 C 1618.48 1510.12 1619.35 1505.82 1618.17 1501.8 C 1616.53 1496.21 1611.11 1492.36 1605.44 1491.01 C 1599.76 1489.67 1593.82 1490.43 1588.07 1491.38 C 1571.13 1494.18 1527.14 1475.14 1531.34 1477.93 C 1538.95 1482.98 1560.53 1536.49 1565.86 1543.85 "/>
+<path fill="#FFECD2" d="M 1793.84 1471.97 C 1801.89 1468.63 1810.51 1466.89 1819.15 1466.84 C 1813.26 1456.4 1802.64 1450.49 1793.09 1443.96 C 1766.19 1425.54 1744.64 1398.87 1717.41 1381.03 C 1656.58 1341.14 1578.69 1351.47 1512.19 1324.4 C 1510.5 1323.71 1431.76 1272.55 1457.29 1191.77 C 1463.51 1172.11 1488.28 1179.06 1502.16 1164.11 C 1516.7 1148.45 1516.94 1132.34 1516.77 1120.28 C 1516.68 1113.64 1507.28 1085.95 1486.51 1096.63 C 1481.82 1099.04 1480.18 1104.83 1478.09 1109.66 C 1468.82 1131.14 1448.77 1145.93 1436.24 1165.68 C 1421.65 1188.68 1418.1 1217.31 1421.07 1244.39 C 1424.03 1271.46 1433.02 1297.46 1441.95 1323.19 C 1445.49 1333.4 1449.03 1343.62 1452.57 1353.83 C 1454.88 1377.27 1460.57 1400.39 1469.89 1421.77 C 1484.46 1455.22 1508.1 1484.32 1537.76 1502.64 C 1586.63 1532.83 1647.59 1531.58 1700.98 1513.51 C 1730.37 1503.57 1758.45 1488.86 1788.7 1482.56 C 1791.48 1481.98 1794.56 1481.29 1796.25 1478.83 C 1797.95 1476.38 1796.67 1471.72 1793.84 1471.97 "/>
+<path fill="#4C4B4A" d="M 1797.16 1189.45 C 1790.45 1188.26 1783.64 1190.57 1777.35 1193.21 C 1760.63 1200.23 1744.99 1209.82 1731.17 1221.55 L 1736.29 1211.52 C 1729.35 1219.55 1722.41 1227.58 1715.47 1235.6 C 1705.63 1246.99 1695.77 1258.41 1684.78 1268.7 C 1652.48 1298.99 1611.55 1318.65 1578.18 1347.76 C 1572.62 1352.61 1567.11 1357.98 1564.6 1364.91 C 1563.94 1366.73 1563.5 1368.72 1563.95 1370.6 C 1564.66 1373.63 1567.41 1375.68 1570.06 1377.29 C 1596.6 1393.41 1629.93 1391.26 1660.86 1388.59 C 1662.61 1388.44 1664.88 1387.75 1664.84 1385.99 C 1664.82 1385.02 1664.03 1384.27 1663.28 1383.66 C 1659.57 1380.61 1655.38 1378.13 1650.93 1376.33 C 1660.22 1377.4 1669.51 1378.48 1678.8 1379.56 C 1682.01 1379.93 1685.37 1380.29 1688.38 1379.12 C 1691.39 1377.95 1693.88 1374.73 1693.07 1371.61 C 1692.45 1369.23 1690.25 1367.68 1688.2 1366.33 C 1683.76 1363.41 1679.32 1360.49 1674.88 1357.57 C 1687.45 1359.52 1700.21 1360.31 1712.92 1359.9 C 1717.59 1359.75 1723.39 1358.56 1724.51 1354.02 C 1725.36 1350.54 1722.77 1347.19 1720.04 1344.87 C 1714.27 1339.98 1707.03 1336.85 1699.52 1335.99 C 1709.36 1334.19 1719.2 1332.39 1729.04 1330.59 C 1734.9 1329.51 1741.82 1327.54 1743.54 1321.83 C 1745.49 1315.36 1738.92 1309.3 1732.42 1307.42 C 1725.92 1305.55 1718.72 1305.83 1712.83 1302.5 C 1730.85 1299.58 1748.37 1293.61 1764.42 1284.92 C 1768.54 1282.69 1773.15 1277.87 1770.33 1274.13 C 1768.92 1272.28 1766.31 1271.92 1763.98 1271.83 C 1756.27 1271.54 1748.51 1272.59 1741.14 1274.9 C 1757.6 1268.12 1772.88 1258.5 1786.12 1246.6 C 1788.46 1244.5 1790.8 1242.22 1791.91 1239.28 C 1793.02 1236.34 1792.53 1232.57 1789.97 1230.74 C 1788.3 1229.55 1786.11 1229.39 1784.06 1229.37 C 1772.81 1229.21 1761.53 1231.6 1751.31 1236.3 C 1769.85 1227.73 1786.81 1215.75 1801.08 1201.13 C 1802.56 1199.61 1804.11 1197.86 1804.17 1195.74 C 1804.28 1192.31 1800.54 1190.04 1797.16 1189.45 "/>
+<path fill="#FFFBF5" d="M 1781.66 905.07 C 1783.72 897.7 1786.16 889.51 1792.81 885.71 C 1802.27 914.1 1792.97 944.94 1783.69 973.38 C 1791.72 962.38 1799.75 951.37 1807.77 940.37 C 1810.39 936.78 1814.44 932.73 1818.55 934.43 C 1820.83 959.14 1807.44 982.28 1794.53 1003.48 C 1805.26 993.63 1815.99 983.78 1826.71 973.94 C 1828.74 972.07 1832 970.2 1833.92 972.18 C 1834.99 973.28 1834.92 975.03 1834.75 976.56 C 1830.82 1010.99 1811.13 1041.49 1789.86 1068.84 C 1800.99 1057.78 1814.04 1048.66 1828.24 1042 C 1827.46 1060.15 1816.63 1076.41 1803.95 1089.43 C 1791.28 1102.45 1776.43 1113.29 1764.43 1126.94 C 1779.05 1119.05 1793.67 1111.15 1808.29 1103.26 C 1809.75 1102.47 1811.5 1101.66 1813 1102.38 C 1813.92 1102.82 1814.51 1103.75 1814.94 1104.68 C 1817.43 1110.04 1816.24 1116.54 1813.25 1121.63 C 1810.26 1126.73 1805.67 1130.67 1801.07 1134.36 C 1790.75 1142.62 1779.85 1150.16 1768.48 1156.89 C 1780.01 1151.3 1792.37 1147.41 1805.02 1145.38 C 1806.62 1145.12 1808.32 1144.91 1809.8 1145.54 C 1812.46 1146.67 1813.38 1150.18 1812.56 1152.95 C 1811.74 1155.71 1809.66 1157.9 1807.64 1159.96 C 1778.11 1190.25 1747.72 1221.15 1709.52 1239.34 C 1704.97 1241.5 1699.11 1243.32 1695.3 1240.02 C 1693.42 1238.39 1692.59 1235.87 1691.99 1233.45 C 1684.95 1205.02 1698.36 1176.02 1702.71 1147.06 C 1706 1125.2 1704.08 1102.87 1706.31 1080.87 C 1708.88 1055.57 1717.11 1030.89 1730.02 1009 C 1735.95 998.96 1743.1 990.34 1750.42 981.36 C 1757.47 972.69 1761.43 961.91 1765.63 951.65 C 1771.86 936.45 1777.22 920.89 1781.66 905.07 "/>
+<path fill="#FFECD2" d="M 1749.62 974.31 C 1752.66 971.55 1756.22 968.74 1760.33 968.89 C 1766.3 969.1 1770.33 975.83 1769.89 981.79 C 1769.45 987.76 1765.91 992.99 1762.48 997.89 C 1751.03 1014.3 1739.58 1030.71 1728.12 1047.11 C 1739.1 1029.33 1767.48 994.82 1771.57 1002.6 C 1777.22 1008.59 1774.58 1018.32 1771.16 1025.81 C 1759.6 1051.11 1742.84 1074.01 1722.21 1092.66 C 1737.18 1077.7 1769.98 1038.98 1774.44 1058.46 C 1775.81 1065.02 1736.64 1103.72 1714.58 1123.23 C 1729.24 1112.6 1758.73 1089.18 1761.86 1096.69 C 1765.27 1103.51 1760.47 1111.44 1755.64 1117.35 C 1743.77 1131.85 1730.36 1145.08 1715.7 1156.75 C 1727.69 1151.04 1752.9 1133.13 1753.64 1145.06 C 1757.9 1153.55 1730.14 1176.47 1713.08 1185.76 C 1720.13 1186.35 1726.62 1182.26 1733.4 1180.26 C 1740.19 1178.27 1749.46 1179.73 1751.36 1186.55 C 1752.84 1191.84 1748.92 1197.01 1745.08 1200.94 C 1733.06 1213.24 1719.06 1223.61 1703.79 1231.52 C 1714.82 1229.32 1730.61 1220.62 1736.88 1224.91 C 1741.54 1228.41 1737.22 1235.69 1732.78 1239.46 C 1714.2 1255.28 1693.46 1268.56 1671.33 1278.82 C 1682.41 1276.04 1693.49 1273.27 1704.57 1270.49 C 1706.8 1269.93 1709.25 1269.39 1711.32 1270.4 C 1714.45 1271.93 1715.04 1276.44 1713.41 1279.52 C 1711.79 1282.6 1708.66 1284.55 1705.62 1286.25 C 1691.89 1293.96 1677.14 1299.85 1661.88 1303.7 C 1672.78 1304.7 1684.58 1299.57 1694.39 1300.6 C 1697.55 1303.85 1696.21 1309.64 1692.84 1312.67 C 1689.46 1315.69 1684.78 1316.68 1680.33 1317.55 C 1670.74 1319.43 1661.14 1321.32 1651.55 1323.2 C 1661.25 1322.4 1683.12 1319.15 1680.22 1327.3 C 1678.75 1336.24 1668.32 1340.67 1659.27 1341.13 C 1650.22 1341.59 1640.73 1339.8 1632.34 1343.23 C 1640.4 1344.9 1648.46 1346.56 1656.51 1348.22 C 1660.64 1349.08 1665.96 1351.8 1664.65 1355.81 C 1663.91 1358.1 1661.27 1359.1 1658.94 1359.71 C 1646.9 1362.91 1634.3 1364.02 1621.88 1362.96 C 1624.26 1366.26 1628.84 1366.8 1632.56 1368.44 C 1636.27 1370.09 1639.48 1375.1 1636.58 1377.95 C 1635.4 1379.1 1633.65 1379.37 1632.01 1379.59 C 1607.28 1382.84 1582.55 1386.1 1557.82 1389.35 C 1552.89 1390 1547.68 1390.61 1543.09 1388.69 C 1538.51 1386.77 1535 1381.33 1536.97 1376.77 C 1537.99 1374.41 1540.19 1372.81 1542.27 1371.3 C 1570.28 1351.07 1596.12 1327.25 1615.25 1298.46 C 1634.37 1269.68 1646.51 1235.63 1645.9 1201.08 C 1645.53 1180.25 1640.62 1159.78 1638.86 1139.03 C 1637.38 1121.63 1638.8 1104.09 1648.52 1088.73 C 1656.15 1076.68 1672.92 1066.75 1683.09 1056.4 C 1707.85 1031.19 1723.33 998.12 1749.62 974.31 "/>
+<path fill="#4C4B4A" d="M 1485.24 1335.2 C 1475.77 1323.48 1464.63 1312.96 1457.03 1299.95 C 1451.5 1290.47 1448.01 1279.95 1445.26 1269.33 C 1440.73 1251.89 1438.08 1233.79 1439.6 1215.83 C 1441.13 1197.87 1447.74 1182.38 1455.43 1166.08 C 1462.17 1151.78 1478.81 1139.21 1493.49 1135.72 C 1516.46 1130.26 1512.61 1108.25 1504.66 1097.55 C 1504.6 1097.47 1504.62 1097.34 1504.6 1097.23 C 1499.97 1093.91 1493.97 1092.79 1486.51 1096.63 C 1481.82 1099.04 1480.18 1104.83 1478.09 1109.66 C 1468.82 1131.14 1448.77 1145.93 1436.24 1165.68 C 1421.65 1188.68 1418.1 1217.31 1421.07 1244.39 C 1424.03 1271.46 1433.02 1297.46 1441.95 1323.19 C 1445.49 1333.4 1449.03 1343.62 1452.57 1353.83 C 1453.98 1368.08 1456.64 1382.2 1460.59 1395.89 C 1468.71 1385.98 1476.6 1375.88 1484.24 1365.6 C 1488.24 1360.22 1492.38 1354.07 1491.58 1347.4 C 1491.02 1342.79 1488.16 1338.82 1485.24 1335.2 "/>
+<path fill="#E55133" d="M 1501.34 1135.4 C 1496.19 1148.21 1485.5 1160.1 1476.56 1170.62 C 1474.8 1172.7 1473.2 1175.24 1472.1 1177.73 C 1476.39 1176.62 1478.86 1176.37 1482.17 1175.12 C 1488.05 1172.89 1493.97 1170.73 1499.62 1167.98 C 1506.87 1164.44 1514.13 1159.8 1518.07 1152.77 C 1521.45 1146.74 1521.82 1139.5 1521.57 1132.59 C 1521.29 1124.92 1521.12 1116.69 1517.06 1110.18 C 1510.17 1099.16 1504.6 1097.23 1504.6 1097.23 C 1504.6 1097.23 1504.1 1099.21 1505.34 1104.32 C 1508.34 1116.64 1505.38 1125.34 1501.34 1135.4 "/>
+<path fill="#1C1C1B" d="M 1494.48 1112.17 C 1494.68 1109.78 1496.78 1108.01 1499.16 1108.21 C 1501.55 1108.41 1503.32 1110.51 1503.12 1112.89 C 1502.92 1115.28 1500.83 1117.05 1498.44 1116.85 C 1496.05 1116.65 1494.28 1114.56 1494.48 1112.17 "/>
+<path fill="#FFC269" d="M 1482.36 1100.5 L 1461.75 1018.93 L 1489.79 1090.46 C 1489.79 1090.46 1471.92 999.96 1472.1 1000.58 C 1472.27 1001.2 1502.76 1096.08 1502.76 1096.08 L 1493.09 1101.46 L 1482.26 1101.46 L 1482.36 1100.5 "/>
+<path fill="#FFECD2" d="M 1624.25 1543.98 C 1635.26 1550.2 1645.33 1557.98 1656.43 1564.04 C 1661.33 1566.72 1668.51 1568.56 1671.64 1563.93 C 1673.45 1561.26 1672.82 1557.69 1672.11 1554.53 C 1667.73 1534.85 1663.35 1515.17 1658.97 1495.49 C 1658.06 1491.4 1657.07 1487.13 1654.32 1483.97 C 1650.5 1479.57 1642.93 1470.41 1637.21 1471.55 C 1631.49 1472.7 1616.37 1472.61 1605.79 1479.06 C 1591.12 1488.01 1586.52 1502.26 1588.27 1507 C 1594.15 1522.92 1616.34 1539.5 1624.25 1543.98 "/>
+<path fill="#4C4B4A" d="M 1731.87 1642.67 C 1731.02 1644.19 1731.11 1645.92 1731.29 1647.56 C 1732.29 1656.58 1735.9 1665.31 1741.71 1672.79 C 1742.56 1673.88 1743.5 1674.99 1744.88 1675.59 C 1747.75 1676.83 1751.54 1675.32 1753.33 1672.96 C 1755.11 1670.6 1755.33 1667.67 1755.22 1664.92 C 1754.95 1657.96 1752.9 1651.11 1749.25 1644.96 C 1748.05 1642.93 1746.58 1640.9 1744.26 1639.75 C 1741.04 1638.16 1733.63 1639.49 1731.87 1642.67 "/>
+<path fill="#4C4B4A" d="M 1682.46 1743.92 C 1671.04 1756.81 1658.99 1769.58 1651.85 1784.74 C 1655.02 1786.14 1658.18 1783.53 1660.1 1781.19 C 1687.69 1747.65 1715.27 1714.11 1742.85 1680.57 C 1747.68 1674.7 1752.68 1668.42 1753.03 1661 C 1753.19 1657.63 1751.18 1654.29 1747.44 1655.92 C 1746.24 1656.44 1743.34 1665.01 1742.48 1666.34 C 1736.57 1675.57 1729.99 1684.51 1723.42 1693.38 C 1710.59 1710.72 1696.92 1727.59 1682.46 1743.92 "/>
+<path fill="#4C4B4A" d="M 1597.82 1684.86 C 1596.67 1686.15 1596.37 1687.86 1596.19 1689.5 C 1595.19 1698.52 1596.8 1707.83 1600.84 1716.4 C 1601.42 1717.66 1602.11 1718.94 1603.32 1719.82 C 1605.84 1721.66 1609.88 1721.02 1612.13 1719.11 C 1614.39 1717.19 1615.25 1714.39 1615.75 1711.67 C 1617.01 1704.83 1616.5 1697.69 1614.29 1690.9 C 1613.55 1688.65 1612.56 1686.34 1610.55 1684.72 C 1607.76 1682.47 1600.24 1682.14 1597.82 1684.86 "/>
+<path fill="#4C4B4A" d="M 1561.5 1800.68 C 1553.31 1815.83 1544.47 1831 1540.96 1847.39 C 1544.38 1848.04 1546.85 1844.78 1548.2 1842.06 C 1567.44 1803.13 1586.68 1764.2 1605.92 1725.27 C 1609.29 1718.45 1612.73 1711.2 1611.39 1703.9 C 1610.78 1700.58 1608.06 1697.78 1604.79 1700.22 C 1603.74 1701 1602.86 1710 1602.33 1711.5 C 1598.67 1721.83 1594.29 1732.03 1589.91 1742.15 C 1581.36 1761.96 1571.88 1781.49 1561.5 1800.68 "/>
+<path fill="#4C4B4A" d="M 1538.41 1837.92 C 1524.39 1843.94 1508.64 1845.13 1494.73 1851.41 C 1491.11 1856.63 1526.55 1844.44 1524.82 1848.41 C 1513.21 1851.57 1496.6 1855.22 1484.69 1860.73 C 1483.61 1861.23 1482.35 1862.3 1482.9 1863.36 C 1488.01 1863.24 1493.01 1861.98 1497.97 1860.73 C 1507.79 1858.24 1529.32 1849.36 1529.68 1851.32 C 1526.26 1854.21 1513.37 1859.26 1512.44 1861.59 C 1511.58 1865.13 1525.2 1860.05 1528.75 1857.82 C 1544.33 1848.01 1562.74 1842.75 1581.15 1842.84 C 1581.8 1842.41 1581.06 1841.44 1580.35 1841.13 C 1576.06 1839.28 1571.17 1840.35 1566.5 1840.47 C 1561.83 1840.58 1556.31 1839.03 1554.85 1834.59 C 1553.4 1830.19 1556.75 1825.12 1554.86 1820.89 C 1550.58 1822.95 1550.82 1826.86 1548.77 1830.37 C 1546.63 1834.05 1542.17 1836.31 1538.41 1837.92 "/>
+<path fill="#4C4B4A" d="M 1667.56 1777.87 C 1665.16 1771.78 1669.33 1765.04 1668.87 1758.51 C 1665.33 1761.78 1662.84 1765.9 1659.26 1769.1 C 1654.62 1773.25 1649.86 1777.29 1645.16 1781.38 C 1644.15 1782.25 1643.13 1783.15 1642.43 1784.28 C 1641.52 1785.76 1641.23 1787.53 1641.01 1789.26 C 1640.75 1791.38 1640.57 1793.5 1640.49 1795.64 L 1640.44 1795.61 C 1640.26 1803.98 1639.54 1812.33 1638.26 1820.6 C 1638.13 1821.39 1638.01 1822.22 1638.24 1822.99 C 1638.47 1823.73 1639 1824.32 1639.52 1824.89 C 1642.8 1828.43 1646.3 1831.78 1649.99 1834.89 C 1647.5 1831.44 1645.24 1827.82 1643.25 1824.06 C 1642.87 1823.35 1642.5 1822.62 1642.39 1821.83 C 1642.26 1820.96 1642.44 1820.09 1642.62 1819.24 C 1642.73 1818.69 1642.83 1818.15 1642.93 1817.6 C 1643.11 1818.05 1643.31 1818.49 1643.56 1818.91 C 1644.23 1820.07 1645.17 1821.05 1646.13 1821.99 C 1650.19 1826 1654.62 1829.63 1659.35 1832.82 C 1657.16 1829.21 1649.29 1815.48 1649.41 1813.13 C 1649.5 1811.3 1649.96 1791.19 1654.83 1786.9 C 1662.3 1780.33 1677.6 1790.98 1680.8 1793.17 C 1678.65 1786.69 1670.07 1784.23 1667.56 1777.87 "/>
+<path fill="#FFD8BB" d="M 1609.13 1349 C 1624.96 1335.5 1637.85 1318.96 1650.63 1302.54 C 1652.51 1300.12 1653.42 1295.27 1650.35 1295.16 C 1654.38 1291.59 1657.84 1287.4 1660.58 1282.77 C 1662.34 1279.81 1663.84 1276.45 1663.45 1273.03 C 1663.06 1269.6 1660.13 1266.28 1656.69 1266.59 C 1663.22 1261.09 1669.99 1255.25 1673.08 1247.3 C 1676.18 1239.35 1674.11 1228.7 1666.41 1225.03 C 1672.42 1218.35 1677.29 1210.66 1680.77 1202.38 C 1682.55 1198.13 1683.98 1193.46 1682.9 1188.98 C 1681.82 1184.51 1677.38 1180.58 1672.9 1181.59 C 1679.86 1176.69 1683.94 1168.69 1686.93 1160.72 C 1689.04 1155.06 1690.76 1148.82 1688.92 1143.07 C 1687.07 1137.32 1680.29 1132.84 1674.87 1135.5 C 1682.22 1132.27 1686.54 1123.34 1684.51 1115.58 C 1682.48 1107.81 1674.34 1102.14 1666.35 1102.92 C 1682.47 1093.78 1696.06 1080.25 1705.28 1064.18 C 1706.6 1061.89 1707.26 1058.07 1704.71 1057.39 C 1703.49 1057.07 1702.27 1057.8 1701.23 1058.51 C 1695.89 1062.11 1690.55 1065.72 1685.21 1069.33 C 1666.07 1082.25 1645.79 1096.59 1637.97 1118.32 C 1632.94 1132.27 1633.77 1147.53 1633.93 1162.36 C 1634.22 1188.71 1632.23 1215.04 1629.12 1241.21 C 1625.41 1272.44 1619.59 1304.81 1600.85 1330.06 C 1590.19 1344.43 1575.97 1355.58 1561.43 1365.78 C 1555.56 1369.91 1554.22 1372.29 1562.49 1372.46 C 1570.27 1372.61 1577.98 1368.86 1584.77 1365.43 C 1593.53 1361 1601.67 1355.36 1609.13 1349 "/>
+<path fill="#FFD8BB" d="M 1759.71 1026.25 C 1736.05 1059.16 1706.75 1087.72 1675.6 1113.51 C 1674.29 1114.6 1676.24 1116.63 1677.5 1115.41 C 1706.59 1087.27 1738.12 1060.99 1759.83 1026.32 C 1759.88 1026.24 1759.76 1026.18 1759.71 1026.25 "/>
+<path fill="#FFD8BB" d="M 1748.67 1076.44 C 1727.04 1100.41 1702.39 1121.74 1674.71 1138.47 C 1673.42 1139.25 1674.62 1141.29 1675.89 1140.48 C 1703.33 1122.97 1728.19 1101.84 1748.77 1076.54 C 1748.83 1076.47 1748.73 1076.37 1748.67 1076.44 "/>
+<path fill="#FFD8BB" d="M 1748.61 1111.45 C 1729.15 1131.87 1706.72 1148.6 1680.42 1159.12 C 1678.87 1159.74 1679.57 1162.29 1681.12 1161.65 C 1707.15 1150.75 1731.28 1133.9 1748.66 1111.5 C 1748.68 1111.46 1748.64 1111.42 1748.61 1111.45 "/>
+<path fill="#FFD8BB" d="M 1737.19 1158.08 C 1717.78 1171.7 1697.77 1182.86 1675.33 1190.74 C 1673.53 1191.37 1674.31 1194.25 1676.12 1193.61 C 1698.23 1185.85 1719.88 1174 1737.41 1158.36 C 1737.56 1158.23 1737.36 1157.96 1737.19 1158.08 "/>
+<path fill="#FFD8BB" d="M 1732.35 1197.91 C 1711.28 1210.57 1688.55 1219.51 1664.36 1224.06 C 1662.98 1224.32 1663.56 1226.45 1664.95 1226.18 C 1689.05 1221.54 1712.25 1212.06 1732.42 1198.03 C 1732.5 1197.98 1732.43 1197.86 1732.35 1197.91 "/>
+<path fill="#FFD8BB" d="M 1720.54 1237.52 C 1712.03 1244.04 1700.63 1247.84 1690.72 1251.64 C 1680.38 1255.6 1669.82 1258.91 1659.08 1261.56 C 1657.79 1261.88 1658.34 1263.89 1659.62 1263.54 C 1671.11 1260.38 1682.44 1256.63 1693.49 1252.14 C 1702.86 1248.32 1713 1244.49 1720.58 1237.58 C 1720.61 1237.55 1720.57 1237.5 1720.54 1237.52 "/>
+<path fill="#FFD8BB" d="M 1698.39 1280.57 C 1689.49 1282.39 1680.93 1284.89 1672.18 1287.29 C 1664.25 1289.47 1655.94 1288.22 1647.91 1290.47 C 1645.84 1291.04 1646.75 1294.33 1648.79 1293.67 C 1656.65 1291.16 1664.98 1292.02 1672.7 1289.18 C 1681.25 1286.04 1689.62 1283.08 1698.43 1280.7 C 1698.52 1280.68 1698.48 1280.55 1698.39 1280.57 "/>
+<path fill="#FFD8BB" d="M 1682.94 1309.92 C 1678.96 1310.33 1676 1313.07 1671.88 1313.37 C 1667.52 1313.69 1663.03 1313.31 1658.67 1313.2 C 1649.24 1312.95 1639.54 1312.02 1630.13 1312.61 C 1628.87 1312.69 1628.93 1314.37 1630.13 1314.53 C 1639.75 1315.74 1649.91 1315.09 1659.59 1314.79 C 1663.68 1314.67 1667.93 1314.8 1671.99 1314.24 C 1676.16 1313.67 1678.93 1310.69 1682.95 1309.99 C 1682.99 1309.98 1682.98 1309.91 1682.94 1309.92 "/>
+<path fill="#FFD8BB" d="M 1668.08 1329.56 C 1647.09 1331 1626.09 1329.74 1605.48 1325.5 C 1604.02 1325.2 1603.39 1327.43 1604.86 1327.75 C 1625.68 1332.36 1647.05 1333.17 1668.11 1329.84 C 1668.27 1329.81 1668.24 1329.55 1668.08 1329.56 "/>
+<path fill="#FFD8BB" d="M 1649.3 1355.43 C 1639.4 1353.62 1629.53 1351.22 1619.85 1348.46 C 1615.28 1347.16 1610.69 1345.84 1606.2 1344.3 C 1601.44 1342.67 1597.55 1340.23 1593.25 1337.77 C 1592.2 1337.17 1591.26 1338.52 1592 1339.38 C 1597.74 1345.98 1609.46 1348.33 1617.52 1350.38 C 1628.01 1353.03 1638.51 1354.65 1649.27 1355.64 C 1649.39 1355.65 1649.42 1355.45 1649.3 1355.43 "/>
+<path fill="#FFD8BB" d="M 1624.29 1372.76 C 1616.16 1369.98 1608.08 1366.95 1600.1 1363.77 C 1591.99 1360.54 1583.52 1357.6 1577.4 1351.19 C 1576.86 1350.61 1576.02 1351.34 1576.35 1352 C 1579.65 1358.59 1589.35 1361.17 1595.67 1363.76 C 1604.99 1367.58 1614.46 1370.57 1624.25 1372.89 C 1624.34 1372.92 1624.37 1372.79 1624.29 1372.76 "/>
+<path fill="#FFFBF5" d="M 1582.69 1331.97 C 1599.46 1308.01 1607.63 1278.88 1610.42 1249.77 C 1613.21 1220.66 1610.91 1191.32 1608.33 1162.19 C 1606.87 1145.64 1605.41 1128.4 1611.38 1112.9 C 1618.19 1095.19 1637.84 1087.61 1653.32 1076.65 C 1666.98 1066.97 1674.96 1058.84 1689.19 1041.36 C 1693.46 1036.11 1697.12 1028.75 1706.06 1030.18 C 1719.2 1032.27 1699.04 1066.15 1693.11 1073.06 C 1679.35 1089.12 1664.26 1104.03 1648.03 1117.58 C 1653.07 1114.89 1658.46 1112.12 1664.16 1112.5 C 1669.86 1112.89 1675.64 1117.86 1674.66 1123.49 C 1673.75 1128.7 1667.93 1131.63 1665.91 1136.52 C 1674.85 1138.89 1679.07 1149.94 1677.17 1158.99 C 1675.27 1168.03 1669 1175.44 1662.96 1182.43 C 1667.99 1180.77 1673.54 1184.84 1675.13 1189.9 C 1676.73 1194.95 1675.33 1200.46 1673.29 1205.35 C 1669.72 1213.92 1664.17 1221.67 1657.2 1227.8 C 1660.82 1227.51 1664.45 1227.22 1668.07 1226.93 C 1672.13 1233.53 1670.77 1242.35 1666.73 1248.97 C 1662.7 1255.58 1656.43 1260.46 1650.3 1265.19 C 1657.16 1268.8 1657.81 1279.08 1653.62 1285.6 C 1649.43 1292.13 1642.09 1295.8 1635.1 1299.16 C 1638.54 1297.04 1643.05 1301.23 1642.83 1305.26 C 1642.61 1309.29 1639.6 1312.55 1636.76 1315.42 C 1628.46 1323.84 1620.15 1332.26 1611.84 1340.68 C 1594.17 1358.59 1572.64 1377.93 1547.67 1374.88 C 1530.21 1372.75 1537.64 1359.52 1548.88 1354.75 C 1563.25 1348.66 1572.98 1345.86 1582.69 1331.97 "/>
+<path fill="#FFECD2" d="M 1788.59 901.21 C 1786.63 908.96 1785.91 917.06 1784.05 924.86 C 1782.19 932.68 1779.82 940.39 1776.97 947.92 C 1773.97 955.87 1770.23 963.55 1766 970.92 C 1762.26 977.45 1757.48 983.58 1754.62 990.54 C 1754.35 991.21 1755.3 991.6 1755.74 991.2 C 1761.68 985.78 1765.43 977.9 1768.95 970.78 C 1772.43 963.72 1775.46 956.46 1778.22 949.1 C 1781.14 941.31 1783.55 933.34 1785.43 925.23 C 1787.2 917.58 1789.17 909.15 1788.87 901.25 C 1788.87 901.1 1788.63 901.06 1788.59 901.21 "/>
+<path fill="#FFECD2" d="M 1810.83 950.92 C 1805.83 958.13 1801.66 965.95 1796.93 973.35 C 1792.19 980.77 1787.14 987.98 1781.87 995.03 C 1771.07 1009.5 1759.14 1022.99 1747.72 1036.97 C 1747.04 1037.81 1748.1 1038.92 1748.92 1038.17 C 1762.17 1026.05 1773.41 1011.73 1783.69 997.05 C 1793.72 982.72 1804.59 967.34 1811.22 951.08 C 1811.31 950.84 1810.96 950.73 1810.83 950.92 "/>
+<path fill="#FFECD2" d="M 1824.51 987.12 C 1819.27 993.82 1814.68 1001.05 1809.55 1007.86 C 1803.85 1015.43 1797.91 1022.85 1791.84 1030.12 C 1780.22 1044.04 1767.38 1056.68 1755.01 1069.9 C 1753.97 1071.01 1755.52 1072.51 1756.66 1071.55 C 1770.64 1059.8 1782.88 1045.65 1794.36 1031.49 C 1805.43 1017.84 1816.84 1003.05 1824.79 987.33 C 1824.88 987.16 1824.65 986.95 1824.51 987.12 "/>
+<path fill="#FFECD2" d="M 1813.35 1058.85 C 1807.68 1063.08 1802.7 1068.19 1797.33 1072.79 C 1791.44 1077.83 1785.38 1082.69 1779.14 1087.3 C 1773.26 1091.65 1767.2 1095.75 1761.06 1099.74 C 1755.08 1103.63 1748.65 1106.96 1743.08 1111.43 C 1742.23 1112.11 1743.14 1113.64 1744.15 1113.27 C 1750.84 1110.79 1756.86 1106.61 1762.78 1102.68 C 1768.99 1098.56 1774.99 1094.11 1780.85 1089.51 C 1792.24 1080.58 1804.93 1070.78 1813.49 1059 C 1813.55 1058.92 1813.43 1058.79 1813.35 1058.85 "/>
+<path fill="#FFECD2" d="M 1803.48 1117.21 C 1784.23 1133.3 1764.69 1147.78 1742.02 1158.79 C 1741 1159.28 1741.9 1160.82 1742.92 1160.31 C 1764.88 1149.35 1786.67 1135.28 1803.78 1117.51 C 1803.97 1117.31 1803.69 1117.04 1803.48 1117.21 "/>
+<path fill="#FFECD2" d="M 1794.04 1158.46 C 1783.48 1167.55 1772.97 1176.27 1761.26 1183.88 C 1750.03 1191.2 1738.33 1197.74 1726.98 1204.86 C 1726.59 1205.1 1726.93 1205.68 1727.34 1205.47 C 1739.7 1198.99 1751.68 1191.89 1763.27 1184.07 C 1774.22 1176.68 1785.5 1168.67 1794.44 1158.86 C 1794.68 1158.59 1794.31 1158.22 1794.04 1158.46 "/>
+<path fill="#FFECD2" d="M 1656.19 1134.5 C 1657.71 1138.23 1656.52 1142.62 1654.17 1145.88 C 1651.81 1149.15 1648.45 1151.52 1645.15 1153.82 C 1649.4 1152.61 1654.62 1151.63 1657.7 1154.81 C 1659.67 1156.84 1660 1160.05 1659.2 1162.76 C 1658.4 1165.47 1656.64 1167.78 1654.81 1169.94 C 1651.84 1173.45 1648.61 1176.73 1645.15 1179.75 C 1647.61 1177.69 1651.71 1179.23 1653.25 1182.05 C 1654.79 1184.87 1654.42 1188.33 1653.63 1191.45 C 1650.87 1202.3 1643.77 1211.51 1636.05 1219.62 C 1641.2 1213.65 1645.07 1206.59 1647.35 1199.04 C 1648.19 1196.26 1648.74 1193.01 1647.08 1190.63 C 1645.03 1187.7 1640.81 1187.59 1637.25 1187.79 C 1641.78 1182.57 1645.94 1177.03 1649.68 1171.22 C 1651.05 1169.08 1652.43 1166.6 1651.85 1164.13 C 1651.26 1161.59 1648.71 1159.89 1646.13 1159.5 C 1643.56 1159.1 1640.95 1159.72 1638.42 1160.35 C 1644.18 1154.85 1648.22 1147.58 1649.84 1139.78 C 1650.09 1138.57 1650.24 1137.17 1649.45 1136.23 C 1648.53 1135.15 1646.86 1135.22 1645.47 1135.49 C 1642.23 1136.12 1639.12 1137.35 1636.31 1139.08 C 1641.39 1135.91 1651.27 1122.42 1656.19 1134.5 "/>
+<path fill="#FFECD2" d="M 1570.53 1214.76 C 1569.58 1218.41 1567.37 1221.59 1565.05 1224.56 C 1568.21 1222.59 1572.65 1225.48 1573.38 1229.13 C 1574.12 1232.78 1572.24 1236.45 1569.93 1239.37 C 1567.63 1242.29 1564.81 1244.86 1563.11 1248.17 C 1564.65 1246.34 1567.96 1247.6 1568.83 1249.83 C 1569.7 1252.06 1568.91 1254.57 1568.04 1256.8 C 1563.91 1267.42 1557.82 1277.29 1550.18 1285.75 C 1562.79 1275.6 1572.65 1262.06 1578.44 1246.94 C 1578.9 1245.73 1579.35 1244.41 1579 1243.17 C 1578.65 1241.92 1577.14 1240.94 1576.03 1241.61 C 1579.21 1236.88 1581.56 1231.59 1582.93 1226.05 C 1583.54 1223.62 1583.92 1220.91 1582.73 1218.7 C 1581.53 1216.48 1578.15 1215.39 1576.45 1217.24 C 1579.41 1212.03 1580.74 1205.9 1580.19 1199.92 C 1579.83 1196.01 1578.49 1191.89 1575.3 1189.59 C 1571.02 1186.52 1564.76 1187.86 1560.72 1191.24 C 1556.99 1194.36 1552.56 1200.61 1552.15 1205.46 C 1555.71 1205.06 1558.97 1201.98 1562.75 1202.04 C 1569.43 1202.14 1572.07 1208.84 1570.53 1214.76 "/>
+<path fill="#FFECD2" d="M 1558.25 1098.94 C 1561.59 1098.03 1565.95 1098.05 1567.63 1101.08 C 1568.47 1102.61 1568.35 1104.47 1568.09 1106.2 C 1567.06 1113.3 1564.24 1120.13 1559.99 1125.9 C 1563.88 1121.55 1568.81 1117.64 1574.61 1117.02 C 1577.87 1116.68 1581.67 1117.78 1583.01 1120.77 C 1583.95 1122.88 1583.42 1125.34 1582.78 1127.56 C 1580.61 1134.96 1577.25 1142.01 1572.85 1148.35 C 1574.95 1147.28 1576.37 1145.24 1578.32 1143.92 C 1580.27 1142.6 1583.4 1142.33 1584.58 1144.37 C 1585.17 1145.4 1585.05 1146.69 1584.88 1147.87 C 1583.57 1156.96 1580.61 1165.81 1576.16 1173.85 C 1584.09 1162.11 1589.44 1148.63 1591.71 1134.65 C 1589.26 1134.08 1586.51 1135.42 1585.44 1137.68 C 1588.03 1131.67 1589.64 1125.22 1590.17 1118.69 C 1590.52 1114.38 1589.8 1109.09 1585.82 1107.41 C 1581.88 1105.75 1577.67 1108.82 1574.49 1111.69 C 1576.18 1107.99 1576.99 1103.75 1575.97 1099.82 C 1574.94 1095.89 1571.84 1092.37 1567.85 1091.58 C 1562.89 1090.61 1558.17 1093.79 1554.12 1096.81 C 1550.53 1099.49 1546.49 1102.09 1543.3 1105.11 C 1548.51 1103.75 1553.01 1100.38 1558.25 1098.94 "/>
+<path fill="#F4D5BD" d="M 1602.49 1505.26 C 1578.85 1486.62 1545.64 1487.08 1517.91 1475.34 C 1507.91 1471.1 1498.64 1465.19 1490.5 1457.98 C 1503.49 1475.96 1519.48 1491.35 1537.76 1502.64 C 1563.43 1518.5 1592.43 1525.67 1621.93 1526.3 C 1616.02 1518.65 1609.94 1511.15 1602.49 1505.26 "/>
+<path fill="#F4D5BD" d="M 1793.09 1443.95 C 1783.76 1437.56 1775.08 1430.18 1766.57 1422.52 C 1769.7 1428.37 1772.99 1434.13 1776.45 1439.79 C 1778.62 1443.34 1780.94 1447.26 1780.32 1451.38 C 1779.69 1455.5 1774.3 1458.81 1771.24 1455.98 C 1774.9 1459.5 1778.55 1463.03 1782.2 1466.55 C 1769.43 1473.62 1754.74 1477.19 1740.15 1476.76 C 1747.86 1477.68 1755.56 1478.6 1763.26 1479.52 C 1742.02 1492.59 1717.2 1498.31 1692.88 1503.82 C 1681.5 1506.41 1673.12 1507.58 1661.74 1510.16 C 1662.7 1514.45 1663.58 1519.05 1665.08 1522.92 C 1677.81 1520.72 1688.8 1517.63 1700.98 1513.51 C 1730.37 1503.56 1758.45 1488.86 1788.7 1482.55 C 1791.48 1481.97 1794.56 1481.29 1796.25 1478.83 C 1797.95 1476.37 1796.67 1471.72 1793.84 1471.96 C 1801.89 1468.63 1810.51 1466.88 1819.15 1466.83 C 1813.26 1456.4 1802.64 1450.48 1793.09 1443.95 "/>
+<path fill="#F4D5BD" d="M 1618.42 1521.61 C 1633 1535.58 1646.87 1550.47 1663.28 1562.23 C 1665.64 1563.92 1669.66 1565.27 1672.28 1562.71 C 1671.54 1564.67 1669.24 1567.3 1667.39 1567.76 C 1663.45 1568.74 1659.38 1567.17 1655.64 1565.57 C 1642.67 1560.04 1629.87 1553.97 1618.17 1546.09 C 1606.47 1538.22 1595.87 1528.47 1588.28 1516.59 C 1587.7 1515.69 1587.13 1514.63 1587.45 1513.62 C 1587.73 1512.74 1588.61 1512.2 1589.47 1511.87 C 1595.13 1509.73 1601.21 1513.27 1606.63 1514.63 C 1611.38 1515.82 1614.87 1518.21 1618.42 1521.61 "/>
+<path fill="#FFFBF5" d="M 1483 1425.14 C 1486.14 1428.6 1490.11 1432.08 1494.77 1431.81 C 1495.26 1429.17 1494.82 1426.37 1493.56 1424 C 1498.93 1430.21 1507.08 1433.93 1515.29 1433.93 C 1515.84 1433.93 1516.4 1433.91 1516.88 1433.65 C 1518.56 1432.75 1517.77 1430.19 1516.71 1428.6 C 1512.77 1422.69 1507.96 1417.35 1502.49 1412.81 C 1505.31 1415.45 1506.95 1419.29 1506.92 1423.15 C 1506.91 1424 1506.77 1424.95 1506.11 1425.49 C 1505.68 1425.83 1505.12 1425.93 1504.57 1425.98 C 1500.09 1426.33 1496.07 1423.31 1492.93 1420.09 C 1489.8 1416.87 1486.89 1413.15 1482.75 1411.41 C 1485.21 1415.38 1487.68 1419.36 1490.15 1423.33 C 1488.31 1424.59 1485.96 1422.79 1484.49 1421.12 C 1478.45 1414.2 1472.53 1407.19 1466.76 1400.04 C 1472.99 1408.06 1475.94 1417.35 1483 1425.14 "/>
+<path fill="#FFFBF5" d="M 1518.82 1460.01 C 1519.88 1459.67 1520.44 1458.45 1520.38 1457.35 C 1520.32 1456.25 1519.78 1455.23 1519.26 1454.26 C 1526.28 1458.25 1534.19 1460.67 1542.24 1461.31 C 1543.14 1461.38 1544.15 1461.4 1544.83 1460.8 C 1545.67 1460.06 1545.61 1458.74 1545.29 1457.67 C 1544.35 1454.59 1541.84 1452.3 1539.44 1450.17 C 1536.06 1447.17 1532.69 1444.17 1529.32 1441.17 C 1532.08 1443.55 1534.37 1446.48 1536.01 1449.74 C 1536.54 1450.79 1537 1452 1536.66 1453.12 C 1536.33 1454.16 1535.36 1454.89 1534.35 1455.27 C 1531.17 1456.47 1527.66 1454.94 1524.69 1453.29 C 1520.22 1450.82 1515.93 1448.02 1511.87 1444.92 C 1512.93 1447.54 1513.98 1450.17 1515.04 1452.79 C 1508.71 1450.88 1503.09 1446.79 1499.28 1441.38 C 1502.54 1446.29 1511.01 1462.5 1518.82 1460.01 "/>
+<path fill="#FFFBF5" d="M 1504.7 1403.49 C 1506.25 1404.93 1507.85 1406.41 1509.82 1407.17 C 1511.8 1407.93 1514.27 1407.8 1515.76 1406.3 C 1517.25 1404.8 1517.08 1401.81 1515.16 1400.92 C 1516.69 1401.73 1518.27 1402.56 1519.99 1402.76 C 1521.71 1402.97 1523.64 1402.43 1524.61 1400.99 C 1526.16 1398.69 1524.61 1395.61 1522.98 1393.36 C 1520.28 1389.62 1517.3 1386.08 1514.08 1382.79 C 1515.01 1385.42 1517.1 1387.47 1518.39 1389.94 C 1519.68 1392.42 1519.89 1395.96 1517.6 1397.55 C 1515.59 1398.95 1512.77 1398.07 1510.79 1396.64 C 1508.8 1395.21 1507.16 1393.25 1504.92 1392.28 C 1506.81 1394.73 1508.48 1397.34 1509.9 1400.09 C 1508.85 1400.43 1507.76 1399.79 1506.85 1399.16 C 1498.98 1393.76 1491.49 1387.8 1484.47 1381.33 C 1487.59 1384.23 1489.36 1388.33 1492.07 1391.54 C 1495.73 1395.89 1500.55 1399.61 1504.7 1403.49 "/>
+<path fill="#FFFBF5" d="M 1675.31 1494.04 C 1676.36 1493.78 1677.47 1493.45 1678.18 1492.63 C 1678.89 1491.82 1678.97 1490.37 1678.07 1489.77 C 1683.42 1489.82 1688.77 1488 1692.97 1484.69 C 1693.87 1483.98 1694.77 1483.12 1694.94 1481.99 C 1695.16 1480.59 1694.12 1479.24 1692.85 1478.62 C 1691.57 1478.01 1690.1 1477.97 1688.68 1477.97 C 1684.2 1477.96 1679.73 1478.16 1675.27 1478.57 C 1677.77 1478.83 1680.27 1479.09 1682.77 1479.36 C 1684.14 1479.5 1685.73 1479.78 1686.37 1481 C 1686.96 1482.13 1686.38 1483.6 1685.4 1484.41 C 1684.41 1485.22 1683.12 1485.54 1681.88 1485.83 C 1676.23 1487.18 1670.58 1488.52 1664.93 1489.86 C 1667.24 1490.46 1669.55 1491.06 1671.86 1491.67 C 1668.41 1493.16 1664.46 1492.49 1660.77 1491.8 C 1655.91 1490.89 1650.71 1489.35 1645.8 1489.28 C 1652.96 1495.83 1666.4 1496.06 1675.31 1494.04 "/>
+<path fill="#FFFBF5" d="M 1728.52 1476.12 C 1730.42 1475.02 1732.41 1473.51 1732.69 1471.33 C 1732.98 1469.15 1730.22 1466.88 1728.58 1468.34 C 1732.3 1467.4 1735.79 1465.52 1738.62 1462.92 C 1740.4 1461.29 1741.96 1458.47 1740.39 1456.63 C 1739.66 1455.78 1738.49 1455.49 1737.38 1455.37 C 1732.86 1454.89 1728.43 1456.61 1724.22 1458.31 C 1726.85 1457.62 1729.6 1457.34 1732.32 1457.49 C 1733.48 1460.78 1730.2 1463.96 1727.01 1465.35 C 1723.81 1466.74 1720.01 1467.65 1718.21 1470.64 C 1719.31 1470.06 1720.46 1469.46 1721.71 1469.42 C 1722.95 1469.38 1724.31 1470.08 1724.6 1471.29 C 1725 1472.92 1723.4 1474.29 1722 1475.2 C 1716.96 1478.47 1711.68 1481.53 1706.81 1484.99 C 1713.99 1482.41 1721.91 1479.93 1728.52 1476.12 "/>
+</svg>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+"use strict";
+/* ---------- state ---------- */
+const KEY = "scrapbook-liz-v1";
+const $ = id => document.getElementById(id);
+const uid = () => "e" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const blank = style => ({ id: uid(), style, name: "", message: "", song: "", artist: "", caption: "", adj: 0, hasPhoto: false, zoom: 1, px: .5, py: .5 });
+// The friends' submissions, as sent in through the form (spelling and punctuation lightly tidied).
+const SUBMISSIONS = [
+ {
+  "id": "sub01",
+  "style": 1,
+  "name": "Wanda",
+  "message": "Through thick and thin, more than 40 years. First young and beautiful, now just beautiful! Our trips to IJmuiden will be remembered.",
+  "song": "My Way",
+  "artist": "Sid Vicious"
+ },
+ {
+  "id": "sub02",
+  "style": 2,
+  "name": "Jay Jay",
+  "message": "Liz, you are one of my oldest friends. We’ve known each other since we were 15/16… over 50 years. Yikes! You’re the sister I never had, gurl. We’ve had some adventures over the years, especially our ‘Punk’ years, lolz… Have a fabulous birthday darling. I’ll be over for a visit in spring and we’ll celebrate your 70th spin around the sun some more. Love ya xxx",
+  "song": "Gloria",
+  "artist": "Patti Smith"
+ },
+ {
+  "id": "sub03",
+  "style": 3,
+  "name": "Jenny",
+  "message": "Always a big smile and ready to tackle the next challenge :)\nBig hugs and xxxxx",
+  "song": "Something punk!",
+  "artist": "Riot Women theme tune ;)"
+ },
+ {
+  "id": "sub04",
+  "style": 1,
+  "name": "Rod",
+  "message": "Before meeting Liz in person, I only knew that she is an amazing astrologer. Now, after a few years, I know that she is also an amazing friend who is always kind to others and supportive of those around her. Happy birthday, Liz! I have learnt so much from you, not to mention singing!",
+  "song": "Far too many 🤣",
+  "artist": ""
+ },
+ {
+  "id": "sub05",
+  "style": 2,
+  "name": "Alex",
+  "message": "All the best!!! Hope you get the chance to meet your granddaughter’s boyfriend!)",
+  "song": "Moonlight in Glory",
+  "artist": "David Byrne & Brian Eno"
+ },
+ {
+  "id": "sub06",
+  "style": 3,
+  "name": "Faye",
+  "message": "Apart from sharing a passion for astrology, Liz’s determination to surf the ups and downs of life is very inspiring. She’s an enthusiastic, funny, warm, feisty Capricorn. What more could you want in a friend? Happy Birthday dear Liz – welcome to the 70’s",
+  "song": "The Ghost of You and I",
+  "artist": "Catty"
+ },
+ {
+  "id": "sub07",
+  "style": 1,
+  "name": "Tasha",
+  "message": "Dear Liz\nYea we go way way back to the good old days\nYou inspire me in so many ways\nMy stylish, brave, enthusiastic, dramatic friend\nWith so many new adventures just around the bend\nMay our paths always cross\nHappy Liz day! Love you, Tasha",
+  "song": "Shout to the Top",
+  "artist": "The Style Council"
+ },
+ {
+  "id": "sub08",
+  "style": 2,
+  "name": "Ron",
+  "message": "Lieve Liz, deze foto laat zoveel zien. Hoe warm we samen kunnen zijn, vertrouwd, goede vrienden die elkaar door de jaren lief hebben.\nLiz, van harte gefeliciteerd met je verjaardag",
+  "song": "",
+  "artist": ""
+ },
+ {
+  "id": "sub09",
+  "style": 3,
+  "name": "Vera",
+  "message": "Big Happy (Hippy) Birthday Liz!!! Yes!!! We have had so many great times together over all these years, and shared and met each other’s friends at parties, clubs, pubs, picnics, happenings, etc, etc. I have always loved your great sense of humor and the positive way you look at the world, so big love and hugs to you, and many, many, many more years to come Xxx",
+  "song": "Get Up, Stand Up",
+  "artist": "Bob Marley"
+ },
+ {
+  "id": "sub10",
+  "style": 1,
+  "name": "Mariëtte",
+  "message": "Liz – Homer & India – kitchentable – tea – bloesem in Amsteldorp – drum – sjamanisme – support – talks – 20+ yrs – Göbekli Tepe – Ringdijk – tamme kastanjes – just love to have you in my life ❣️💫",
+  "song": "I Love My Dog",
+  "artist": "Sublime"
+ }
+];
+function samples() { return SUBMISSIONS.map(e => ({ ...blank(e.style), ...e })); }
+const COVER_TEXT = { name: "Liz", message: "Seventy  \u2022  16-01-2027", song: "", artist: "", hasPhoto: false };
+const coverDef = () => ({ ...blank(1), id: "cover", kind: "cover", on: true, ...COVER_TEXT });
+const closingDef = () => ({ ...blank(2), id: "closing", kind: "closing", on: true, name: "From all of us", song: "With all our love", artist: "", link: "", caption: "Every song in this book, in one playlist",
+  message: "" });
+const X_DEF = { size: "A5", dpi: "300", bleed: true, blank: false };
+let state = { v: 6, sel: "cover", entries: [], cover: coverDef(), closing: closingDef(), x: { ...X_DEF } };
+const strip = ({ _ex, _ey, ...e }) => e;
+const clean = () => ({ ...state, entries: state.entries.map(strip), cover: strip(state.cover), closing: strip(state.closing) });
+let storageOk = true;
+function persist() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { storageOk = false; showWarn(); }
+}
+let saveT; const save = () => { clearTimeout(saveT); saveT = setTimeout(persist, 250); };
+function showWarn(msg) {
+  const w = $("warn");
+  w.textContent = msg || "This browser is not saving your work between visits. Save a backup file before you close the page.";
+  w.hidden = false;
+}
+
+/* ---------- photo store (IndexedDB, this browser only) ---------- */
+const idb = (() => {
+  let p;
+  const open = () => p || (p = new Promise((res, rej) => {
+    const r = indexedDB.open("scrapbook-liz", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("photos");
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  }));
+  const tx = (mode, fn) => open().then(db => new Promise((res, rej) => {
+    const t = db.transaction("photos", mode), q = fn(t.objectStore("photos"));
+    t.oncomplete = () => res(q.result); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error);
+  }));
+  return { get: k => tx("readonly", s => s.get(k)), put: (k, v) => tx("readwrite", s => s.put(v, k)), del: k => tx("readwrite", s => s.delete(k)) };
+})();
+const memBlobs = new Map();           // fallback when IndexedDB is unavailable
+const decoded = new Map();            // small cache of decoded photos
+async function getBlob(id) {
+  if (memBlobs.has(id)) return memBlobs.get(id);
+  try { return await idb.get(id); } catch (e) { return null; }
+}
+async function putBlob(id, blob) {
+  try { await idb.put(id, blob); memBlobs.delete(id); }
+  catch (e) { memBlobs.set(id, blob); storageOk = false; showWarn("This browser cannot store photos between visits. They stay until you close the page, so make the PDF in this session."); }
+}
+function decode(blob) {
+  if (self.createImageBitmap) return createImageBitmap(blob).catch(() => viaImg(blob));
+  return viaImg(blob);
+}
+function viaImg(blob) {
+  return new Promise((res, rej) => {
+    const u = URL.createObjectURL(blob), im = new Image();
+    im.onload = () => { URL.revokeObjectURL(u); res(im); };
+    im.onerror = () => { URL.revokeObjectURL(u); rej(new Error("decode")); };
+    im.src = u;
+  });
+}
+async function getPhoto(id) {
+  if (decoded.has(id)) { const v = decoded.get(id); decoded.delete(id); decoded.set(id, v); return v; }
+  const blob = await getBlob(id); if (!blob) return null;
+  let img; try { img = await decode(blob); } catch (e) { return null; }
+  decoded.set(id, img);
+  while (decoded.size > 3) { const k = decoded.keys().next().value; const old = decoded.get(k); decoded.delete(k); if (old.close) old.close(); }
+  return img;
+}
+function forget(id) { const o = decoded.get(id); if (o && o.close) o.close(); decoded.delete(id); }
+async function importPhoto(file) {
+  let src;
+  try { src = self.createImageBitmap ? await createImageBitmap(file, { imageOrientation: "from-image" }) : await viaImg(file); }
+  catch (e) { src = await viaImg(file); }
+  const w = src.width || src.naturalWidth, h = src.height || src.naturalHeight;
+  const k = Math.min(1, 2400 / Math.max(w, h));
+  const c = document.createElement("canvas"); c.width = Math.round(w * k); c.height = Math.round(h * k);
+  const g = c.getContext("2d"); g.fillStyle = "#FFFFFF"; g.fillRect(0, 0, c.width, c.height); g.drawImage(src, 0, 0, c.width, c.height);
+  if (src.close) src.close();
+  return new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error("encode")), "image/jpeg", .92));
+}
+
+/* ---------- drawing (design space 583 x 824.5, same ratio as A4/A5) ---------- */
+// Design: a quiet, bookish page. One serif, one sans, hairlines in brass.
+// The only nod to the stars: a ring of 70 ticks on the cover, and a small orbit on each friend's page.
+const DW = 583, DH = 824.5;
+// The grid every page follows: a 64 margin on all four sides.
+const ML = 64, MR = 519, MT = 64, MB = 760.5;
+const SERIF = '"Cormorant Garamond","EB Garamond",Georgia,serif', SANS = '"Jost","Karla",system-ui,sans-serif';
+const THEME = {
+  1: { bg: "#F5F1E8", ink: "#1C2230", muted: "#6E6A60", accent: "#9A7A3E", rule: "#C9BFA6", slot: "#E6E0D2" },
+  2: { bg: "#D9D4C8", ink: "#1C2230", muted: "#5C584F", accent: "#7D6230", rule: "#ADA58E", slot: "#C8C2B3" },
+  3: { bg: "#1C2230", ink: "#F1ECDF", muted: "#A9A79F", accent: "#C8A968", rule: "#4A5266", slot: "#2A3143" }
+};
+let S = 1, T = THEME[1];
+function at(c, x, y, deg, fn) { c.save(); c.translate(x, y); c.rotate(deg * Math.PI / 180); fn(); c.restore(); }
+function spaced(c, px) { if ("letterSpacing" in c) c.letterSpacing = px + "px"; }
+function txt(c, t, x, y, pre, size, fam, color, align = "left", alpha = 1, ls = 0) {
+  c.font = `${pre}${size}px ${fam}`; c.fillStyle = color; c.textAlign = align; c.globalAlpha = alpha; spaced(c, ls);
+  c.fillText(t, x, y); const w = c.measureText(t).width; spaced(c, 0); c.globalAlpha = 1; c.textAlign = "left"; return w;
+}
+function fit(c, text, pre, fam, max, min, maxW) {
+  let size = max;
+  for (; size > min; size -= 1) { c.font = `${pre}${size}px ${fam}`; if (c.measureText(text).width <= maxW) break; }
+  return size;
+}
+// `bearing` pulls large type slightly left, so the letter itself (not its built-in side space) sits on the margin.
+function field(c, o, value, ph, pre, fam, max, min, maxW, x, y, align = "left", color = T.ink, bearing = 0) {
+  if (!value && o.final) return 0;
+  const t = value || ph, size = fit(c, t, pre, fam, max, min, maxW);
+  return txt(c, t, x - size * bearing, y, pre, size, fam, color, align, value ? 1 : .38);
+}
+function rule(c, x1, x2, y, color = T.rule, w = .8) { c.strokeStyle = color; c.lineWidth = w; c.beginPath(); c.moveTo(x1, y); c.lineTo(x2, y); c.stroke(); }
+function wrap(c, text, maxW) {
+  const out = [];
+  for (const para of text.replace(/\r/g, "").split("\n")) {
+    if (!para.trim()) { out.push(""); continue; }
+    let line = "";
+    for (const word of para.trim().split(/\s+/)) {
+      const t = line ? line + " " + word : word;
+      if (c.measureText(t).width <= maxW || !line) line = t; else { out.push(line); line = word; }
+    }
+    out.push(line);
+  }
+  while (out.length && !out[out.length - 1]) out.pop();
+  return out;
+}
+const words = t => (t.trim().match(/\S+/g) || []).length;
+let lastFit = true, lastSize = 24;
+// Short messages are set large and in italics, like a pull quote. Long ones run as book text.
+function message(c, e, o, x, top, w, h) {
+  const real = e.message.trim();
+  if (!real && o.final) return;
+  const text = real || "Their message goes here.", n = words(text), pre = n <= 20 ? "italic 400 " : "400 ";
+  let size = Math.max(13, (n <= 8 ? 44 : n <= 20 ? 34 : n <= 40 ? 28 : 24) + (e.adj || 0) * 2), lines, lh;
+  for (; size >= 12; size -= 1) { c.font = `${pre}${size}px ${SERIF}`; lh = size * 1.32; lines = wrap(c, text, w); if (lines.length * lh <= h) break; }
+  size = Math.max(size, 12);
+  lastFit = !real || lines.length * lh <= h + 1; lastSize = size;
+  const block = lines.length * lh, y0 = top + (block < h * .7 ? (h - block) * .36 : 0);
+  c.save(); c.beginPath(); c.rect(x - 6, top - 8, w + 12, h + 20); c.clip();
+  c.font = `${pre}${size}px ${SERIF}`; c.fillStyle = T.ink; c.globalAlpha = real ? 1 : .38; c.textAlign = "left";
+  lines.forEach((ln, i) => c.fillText(ln, x, y0 + (i + 1) * lh - size * .3));
+  c.restore();
+}
+function photo(c, e, o, x, y, w, h, fill) {
+  c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); c.fillStyle = fill; c.fillRect(x, y, w, h);
+  const img = o.img;
+  if (img) {
+    const iw = img.width || img.naturalWidth, ih = img.height || img.naturalHeight;
+    const k = Math.max(w / iw, h / ih) * (e.zoom || 1), dw = iw * k, dh = ih * k;
+    c.imageSmoothingQuality = "high";
+    c.drawImage(img, x - (dw - w) * (e.px ?? .5), y - (dh - h) * (e.py ?? .5), dw, dh);
+    e._ex = dw - w; e._ey = dh - h;
+  } else if (!o.final) txt(c, e.hasPhoto ? "Loading photo" : "Photo goes here", x + w / 2, y + h / 2, "400 ", 13, SANS, T.muted, "center", 1, .6);
+  c.restore();
+}
+// Up to two lines of serif text, centred vertically on cy.
+function twoLines(c, t, x, cy, pre, max, maxW, color, align = "left") {
+  let size = max, lines; for (; size > 14; size--) { c.font = `${pre}${size}px ${SERIF}`; lines = wrap(c, t, maxW); if (lines.length <= 2) break; }
+  lines = lines.slice(0, 2); const lh = size * 1.18, y0 = cy - (lines.length - 1) * lh / 2 + size * .3;
+  lines.forEach((ln, i) => txt(c, ln, x, y0 + i * lh, pre, size, SERIF, color, align));
+}
+function rr(c, x, y, w, h, r) {
+  c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
+  c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
+}
+// The song ticket sits on the bottom margin. Its label goes above it, top left; title and artist are centred on the icon.
+const TICKET = { 1: "#E9E2D1", 2: "#EDE9DF", 3: "#283044" };
+function ticket(c, e, o) {
+  const h = 108, top = MB - h, cy = top + h / 2, stub = 94, sx = ML + stub / 2;
+  txt(c, "A song that reminds me of you", ML, top - 13, "400 ", 11.5, SANS, T.muted, "left", 1, .5);
+  c.fillStyle = TICKET[e.style] || TICKET[1]; rr(c, ML, top, MR - ML, h, 6); c.fill();
+  c.fillStyle = T.bg; for (const x of [ML, MR]) { c.beginPath(); c.arc(x, cy, 10, 0, 7); c.fill(); }
+  c.strokeStyle = T.accent; c.lineWidth = 1; c.setLineDash([4, 5]); c.beginPath(); c.moveTo(ML + stub, top + 6); c.lineTo(ML + stub, top + h - 6); c.stroke(); c.setLineDash([]);
+  c.save(); c.translate(sx, cy);           // the note, centred in the stub
+  c.strokeStyle = T.ink; c.lineWidth = 2.4; c.lineCap = "round"; c.lineJoin = "round";
+  c.beginPath(); c.arc(-11, 13, 6.5, 0, 7); c.stroke(); c.beginPath(); c.arc(11, 9, 6.5, 0, 7); c.stroke();
+  c.beginPath(); c.moveTo(-4.5, 13); c.lineTo(-4.5, -15); c.lineTo(17.5, -19); c.lineTo(17.5, 9); c.stroke(); c.restore();
+  const x = ML + stub + 24, maxW = MR - x - 24, both = (e.song && e.artist) || !o.final;
+  field(c, o, e.song, "Song title", "italic 400 ", SERIF, 29, 15, maxW, x, both ? cy - 2 : cy + 9);
+  field(c, o, e.artist, "Artist", "400 ", SANS, 12.5, 9, maxW, x, both ? cy + 20 : cy + 4.5, "left", T.muted);
+}
+// Shared head for the message page and the closing page: big serif line, then a rule, then text 28 below it.
+const HEAD = { name: 129, rule: 157, text: 185 };
+function messagePage(c, e, o) {
+  txt(c, "With love from", ML, MT + 9, "400 ", 12.5, SANS, T.muted, "left", 1, .6);
+  field(c, o, e.name, "Name", "300 ", SERIF, 54, 26, MR - ML, ML, HEAD.name, "left", T.ink, .02);
+  rule(c, ML, MR, HEAD.rule);
+  const song = e.song || e.artist || !o.final;
+  message(c, e, o, ML, HEAD.text, MR - ML, (song ? MB - 108 - 13 - 12 - 28 : MB) - HEAD.text);
+  if (song) ticket(c, e, o);
+}
+// Photos are kept modest, with wide margins and no frame, so modest picture quality still prints well.
+const PAGES = {
+  1: { photo(c, e, o) { photo(c, e, o, 131.5, 207, 320, 410, T.slot); }, msg: messagePage },
+  2: {  // Stone: the photo has an arched top
+    photo(c, e, o) {
+      c.save(); c.beginPath(); c.moveTo(136.5, 632); c.lineTo(136.5, 347); c.arc(291.5, 347, 155, Math.PI, 0); c.lineTo(446.5, 632); c.closePath(); c.clip();
+      photo(c, e, o, 136.5, 192, 310, 440, T.slot); c.restore();
+    }, msg: messagePage
+  },
+  3: { photo(c, e, o) { photo(c, e, o, 131.5, 207, 320, 410, T.slot); }, msg: messagePage }
+};
+// Cover art: the crane's vector paths, read from the SVG in the page, so it stays sharp at any print size.
+const CRANE = (() => {
+  const el = document.getElementById("craneArt"); if (!el || !self.Path2D) return null;
+  const [x, y, w, h] = el.getAttribute("viewBox").split(/\s+/).map(Number);
+  return { x, y, w, h, paths: [...el.querySelectorAll("path")].map(p => ({ fill: p.getAttribute("fill"), path: new Path2D(p.getAttribute("d")) })) };
+})();
+PAGES.cover = {
+  photo(c, e, o) {
+    // A quiet full moon behind the crane, in the same flat style as the artwork: plain shapes, two close tones, no outline.
+    const mx = DW / 2 + 6, my = 300, mr = 186, ms = mr / 186;
+    c.fillStyle = "#232B40"; c.beginPath(); c.arc(mx, my, mr, 0, 7); c.fill();
+    c.save(); c.beginPath(); c.arc(mx, my, mr, 0, 7); c.clip();
+    c.fillStyle = "#272F44"; c.beginPath(); c.arc(mx + 26 * ms, my - 22 * ms, mr, 0, 7); c.fill();          // the lit side
+    c.fillStyle = "#232B40";                                                                     // a few soft seas
+    for (const [x, y, rx, ry, a] of [[-92, -70, 34, 24, -.4], [-118, 28, 20, 15, .3], [70, 98, 44, 28, -.25], [118, -96, 18, 13, .2], [-30, 120, 16, 11, 0]]) { c.beginPath(); c.ellipse(mx + x * ms, my + y * ms, rx * ms, ry * ms, a, 0, 7); c.fill(); }
+    c.restore();
+    if (CRANE) {   // centred on the page, from the top margin down
+      const h = 540, k = h / CRANE.h;
+      c.save(); c.translate(DW / 2 - CRANE.w * k / 2, MT); c.scale(k, k); c.translate(-CRANE.x, -CRANE.y);
+      for (const p of CRANE.paths) { c.fillStyle = p.fill; c.fill(p.path); }
+      c.restore();
+    }
+    // title and subtitle share their two baselines with the two kanji; the lower one sits on the bottom margin
+    const b2 = MB - 4.5, b1 = b2 - 40;
+    field(c, o, e.name, "Title", "300 ", SERIF, 82, 36, 390, ML, b1, "left", T.ink, .02);
+    const sub = e.message.trim().replace(/\s*\n\s*/g, " ");
+    if (sub || !o.final) { const t = sub || "Subtitle"; txt(c, t, ML, b2, "400 ", fit(c, t, "400 ", SERIF, 20, 12, 390), SERIF, T.muted, "left", sub ? 1 : .38, 1); }
+    c.font = '34px "Koki Mincho","Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif'; c.fillStyle = T.accent; c.textAlign = "right";
+    c.fillText("古", MR + 1, b1); c.fillText("稀", MR + 1, b2); c.textAlign = "left";     // koki: the 70th birthday
+  }
+};
+// The link as it goes into the QR code: https only, and Spotify's personal tracking tag removed.
+function cleanLink(raw) {
+  let t = String(raw || "").trim(); if (!t) return "";
+  if (!/^[a-z]+:\/\//i.test(t)) t = "https://" + t;
+  try { const u = new URL(t); if (u.protocol !== "https:" || !u.hostname.includes(".")) return ""; if (/(^|\.)spotify\.com$/.test(u.hostname)) u.search = ""; return u.href; }
+  catch (x) { return ""; }
+}
+const qrCache = new Map();
+function qrFor(url) {
+  if (!qrCache.has(url)) { let q = null; try { q = self.qrcode(0, "M"); q.addData(url); q.make(); } catch (x) { q = null; } qrCache.set(url, q); }
+  return qrCache.get(url);
+}
+PAGES.closing = {
+  photo(c, e, o) {
+    const code = e.hasPhoto || o.img, url = cleanLink(e.link), q = !code && url ? qrFor(url) : null, extra = q || code;
+    const base = MB - 4.5;                       // sign-off and bottom line share this baseline on the bottom margin
+    field(c, o, e.name, "Heading", "300 ", SERIF, 54, 24, MR - ML, ML, HEAD.name, "left", T.ink, .02);
+    rule(c, ML, MR, HEAD.rule);
+    const band = 128, bandTop = base - 44 - 28 - band, r2 = bandTop - 28;   // the playlist band, with a rule 28 above it
+    message(c, e, o, ML, HEAD.text, MR - ML, (extra ? r2 - 28 : base - 44 - 28) - HEAD.text);
+    const line = e.caption.trim();
+    if (q) {
+      rule(c, ML, MR, r2);
+      c.fillStyle = "#FFFFFF"; c.fillRect(ML, bandTop, band, band);
+      const n = q.getModuleCount(), m = (band - 20) / n; c.fillStyle = "#141922";
+      for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) c.fillRect(ML + 10 + k * m - .05, bandTop + 10 + r * m - .05, m + .1, m + .1);
+      if (line) twoLines(c, line, ML + band + 26, bandTop + band / 2, "italic 400 ", 26, MR - ML - band - 26, T.ink);
+    } else if (code) {   // the Spotify Code picture saved from Spotify, shown whole and uncropped
+      rule(c, ML, MR, r2);
+      const img = o.img, top = line ? bandTop + 44 : bandTop + 22;
+      if (line) txt(c, line, ML, bandTop + 24, "italic 400 ", fit(c, line, "italic 400 ", SERIF, 26, 14, MR - ML), SERIF, T.ink);
+      if (img) { const iw = img.width || img.naturalWidth, ih = img.height || img.naturalHeight, k = Math.min(300 / iw, 84 / ih); c.imageSmoothingQuality = "high"; c.drawImage(img, ML, top, iw * k, ih * k); }
+      else if (!o.final) txt(c, "Loading code", ML, top + 46, "400 ", 13, SANS, T.muted);
+    }
+    field(c, o, e.song, "Sign-off", "italic 400 ", SERIF, 36, 18, 300, MR, base, "right");
+    field(c, o, e.artist, "", "400 ", SANS, 12, 9, 150, ML, base, "left", T.muted);
+  }
+};
+// Draw one page. bleed is in design units; the canvas must be (DW+2b) x (DH+2b) times scale.
+function drawPage(canvas, e, kind, pxWidth, o = {}) {
+  const b = o.bleed || 0; S = pxWidth / (DW + 2 * b);
+  canvas.width = Math.round(pxWidth); canvas.height = Math.round((DH + 2 * b) * S);
+  const c = canvas.getContext("2d");
+  T = e.kind === "cover" ? THEME[3] : e.kind === "closing" ? THEME[1] : THEME[e.style] || THEME[1];
+  c.setTransform(S, 0, 0, S, 0, 0); c.fillStyle = T.bg; c.fillRect(0, 0, DW + 2 * b, DH + 2 * b);
+  c.translate(b, b); c.textBaseline = "alphabetic"; c.textAlign = "left";
+  (PAGES[e.kind || e.style] || PAGES[1])[kind](c, e, o);
+}
+const fontSeen = new Set();
+function ensureFonts(text) {
+  const jobs = [];
+  for (const f of ['34px "Koki Mincho"', '300 24px "Cormorant Garamond"', '400 24px "Cormorant Garamond"', 'italic 400 24px "Cormorant Garamond"', '400 12px "Jost"']) {
+    const k = f + "|" + text; if (fontSeen.has(k)) continue; fontSeen.add(k);
+    jobs.push(document.fonts.load(f, text + " ABCabc0123\u53e4\u7a00").catch(() => {}));
+  }
+  return jobs.length ? Promise.all(jobs).then(() => true) : Promise.resolve(false);
+}
+const allText = e => [e.name, e.message, e.song, e.artist, e.caption].join(" ");
+
+/* ---------- editor ---------- */
+const cur = () => state.sel === "cover" ? state.cover : state.sel === "closing" ? state.closing : state.entries[state.sel];
+let renderToken = 0;
+async function render() {
+  const e = cur(), t = ++renderToken; if (!e) return;
+  $("figMsg").hidden = !!e.kind; $("capPhoto").textContent = e.kind === "cover" ? "Cover" : e.kind === "closing" ? "Closing page" : "Left page";
+  const w = Math.min(1100, Math.round(($("cPhoto").clientWidth || 400) * (window.devicePixelRatio || 1)));
+  const pos = e.kind ? {} : { i: state.sel + 1, n: state.entries.length };
+  const paint = img => { lastFit = true; drawPage($("cPhoto"), e, "photo", w, { img }); if (!e.kind) drawPage($("cMsg"), e, "msg", w, pos); note(e); };
+  const cached = e.hasPhoto ? decoded.get(e.id) : null;
+  paint(cached || null);
+  ensureFonts(allText(e)).then(again => { if (again && t === renderToken) paint(e.hasPhoto ? decoded.get(e.id) || null : null); });
+  if (e.hasPhoto && !cached) { const img = await getPhoto(e.id); if (t === renderToken) { if (!img) { e.hasPhoto = false; fill(); } paint(img); } }
+}
+function note(e) {
+  const n = words(e.message);
+  $("wc").textContent = n ? `(${n} word${n === 1 ? "" : "s"})` : "";
+  $("sizeNote").textContent = !e.message.trim() || e.kind === "cover" ? "" : lastFit ? (e.adj ? "Adjusted by hand" : "Sized to fit") : "Too long for the page. Shorten it or press A−.";
+  $("sizeNote").style.color = lastFit ? "" : "var(--danger)";
+}
+const DOT = { 1: "#F5F1E8", 2: "#D9D4C8", 3: "#1C2230" };
+function tabs() {
+  const nav = $("entries"); nav.textContent = "";
+  const tab = (key, color, num, text, tagText) => {
+    const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-current", key === state.sel);
+    const d = document.createElement("i"); d.style.background = color; b.append(d);
+    if (num) { const n = document.createElement("span"); n.className = "n"; n.textContent = num; b.append(n); }
+    const t = document.createElement("span"); t.className = "t"; t.textContent = text; b.append(t);
+    if (tagText) { const g = document.createElement("span"); g.className = "tag"; g.textContent = tagText; b.append(g); }
+    b.onclick = () => { state.sel = key; fill(); tabs(); save(); };
+    nav.append(b); return b;
+  };
+  tab("cover", DOT[3], "", "Cover", state.cover.on ? "" : "left out");
+  state.entries.forEach((e, i) => tab(i, DOT[e.style], i + 1, e.name || "No name yet", e.sample ? "sample" : ""));
+  tab("closing", DOT[1], "", "Closing page", !state.closing.on ? "left out" : state.closing.sample ? "sample" : "");
+  const n = state.entries.length, withPhoto = state.entries.filter(e => e.hasPhoto).length;
+  const pages = n * 2 + (state.cover.on ? 1 : 0) + (state.closing.on ? 1 : 0);
+  $("count").textContent = `${n} friend${n === 1 ? "" : "s"}, ${pages} pages, ${withPhoto} with a photo. Photo on the left, words and song on the right.`;
+  $("x-blank").disabled = state.cover.on;
+  $("l-blank").textContent = state.cover.on ? "With the cover as page 1, each photo already sits left of its message" : "Start with a blank page, so each photo sits left of its message in a bound book";
+  if (!$("arrange").hidden && !document.querySelector("#order li.dragging")) orderList();
+  const sel = [...nav.children].find(b => b.getAttribute("aria-current") === "true"); if (sel && sel.scrollIntoView) sel.scrollIntoView({ block: "nearest", inline: "nearest" });
+}
+const LABELS = {
+  entry: ["Name", "Message", "Song", "Artist", "Who is it from?", "Their words for Liz", "Song title", "Artist"],
+  cover: ["Title", "Subtitle", "", "", "Liz", "Seventy  \u2022  16-01-2027", "", ""],
+  closing: ["Heading", "Message", "Sign-off", "Bottom line", "From all of us", "A last word from the family", "With all our love", "Optional, for example a date"]
+};
+function fill() {
+  const e = cur(); $("form").style.opacity = e ? 1 : .4; if (!e) return;
+  const k = e.kind || "entry", L = LABELS[k];
+  ["l-name", "l-message", "l-song", "l-artist"].forEach((id, i) => $(id).textContent = L[i]);
+  ["f-name", "f-message", "f-song", "f-artist"].forEach((id, i) => $(id).placeholder = L[i + 4]);
+  $("includeRow").hidden = !e.kind; $("f-on").checked = !!e.on; $("l-on").textContent = k === "cover" ? "Include the cover in the PDF" : "Include the closing page in the PDF";
+  $("styleRow").hidden = !!e.kind; $("entryActs").hidden = !!e.kind; $("sizeRow").hidden = k === "cover"; $("capLabel").hidden = true; $("songRow").hidden = k === "cover"; $("photoBox").hidden = k === "cover"; $("linkBox").hidden = k !== "closing";
+  if (k === "closing") { $("f-link").value = e.link || ""; $("f-pl").value = e.caption; linkNote(e); }
+  $("f-name").value = e.name; $("f-message").value = e.message; $("f-song").value = e.song; $("f-artist").value = e.artist; $("f-caption").value = e.caption;
+  document.querySelectorAll("#styles button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.s === e.style));
+  const thing = e.kind === "closing" ? "Spotify Code picture" : "photo";
+  $("photoCtl").hidden = !e.hasPhoto || e.kind === "closing"; $("dropPhoto").hidden = !e.hasPhoto; $("dropPhoto").textContent = "Remove " + thing;
+  $("pick").textContent = (e.hasPhoto ? "Change " : e.kind === "closing" ? "Add " : "Choose ") + thing;
+  $("p-zoom").value = e.zoom; $("p-x").value = e.px; $("p-y").value = e.py;
+  $("cPhoto").classList.toggle("drag", !!e.hasPhoto && e.kind !== "closing");
+  $("f-message").style.minHeight = k === "cover" ? "70px" : "";
+  $("up").disabled = state.sel === 0; $("down").disabled = state.sel === state.entries.length - 1;
+  resetDel(); render();
+}
+function linkNote(e) {
+  const raw = (e.link || "").trim(), url = cleanLink(raw), n = $("linkNote");
+  n.style.color = raw && (!url || !self.qrcode) ? "var(--danger)" : "";
+  n.textContent = !raw ? "In Spotify: open the playlist, Share, Copy link, and paste it here. It prints as a QR code that any phone camera can scan."
+    : !url ? "That does not look like a link. Paste the full link, starting with https://"
+    : !self.qrcode ? "The QR code tool did not load. Check your connection and reload the page."
+    : (/spotify\.com$/.test(new URL(url).hostname) ? "" : "This is not a Spotify link, but it will still work. ") + "The code opens " + url + " . Scan it from a printed proof before you order the book.";
+}
+$("f-link").addEventListener("input", ev => { const e = cur(); if (!e || e.kind !== "closing") return; e.link = ev.target.value; linkNote(e); render(); save(); });
+$("f-pl").addEventListener("input", ev => { const e = cur(); if (!e || e.kind !== "closing") return; e.caption = ev.target.value; render(); save(); });
+function edited(e) { if (e.sample) { delete e.sample; } }
+for (const [id, k] of [["f-name", "name"], ["f-message", "message"], ["f-song", "song"], ["f-artist", "artist"], ["f-caption", "caption"]]) {
+  $(id).addEventListener("input", ev => { const e = cur(); if (!e) return; e[k] = ev.target.value; edited(e); if (k === "name") tabs(); render(); save(); });
+}
+for (const [id, k] of [["p-zoom", "zoom"], ["p-x", "px"], ["p-y", "py"]]) {
+  $(id).addEventListener("input", ev => { const e = cur(); if (!e) return; e[k] = +ev.target.value; render(); save(); });
+}
+$("f-on").addEventListener("change", ev => { const e = cur(); if (!e || !e.kind) return; e.on = ev.target.checked; tabs(); save(); });
+$("styles").addEventListener("click", ev => { const b = ev.target.closest("button"); const e = cur(); if (!b || !e || e.kind) return; e.style = +b.dataset.s; fill(); tabs(); save(); });
+$("smaller").onclick = () => { const e = cur(); if (e) { e.adj = Math.max(-8, (e.adj || 0) - 1); render(); save(); } };
+$("bigger").onclick = () => { const e = cur(); if (e) { e.adj = Math.min(8, (e.adj || 0) + 1); render(); save(); } };
+$("add").onclick = () => {
+  const last = state.entries[state.entries.length - 1];
+  state.entries.push(blank(last ? last.style % 3 + 1 : 1)); state.sel = state.entries.length - 1;
+  tabs(); fill(); save(); $("f-name").focus();
+};
+/* ---------- rearranging ---------- */
+function reorder(ids) {   // ids: every entry id in its new order
+  const selId = typeof state.sel === "number" && state.entries[state.sel] ? state.entries[state.sel].id : null;
+  const by = new Map(state.entries.map(e => [e.id, e]));
+  state.entries = ids.map(id => by.get(id)).filter(Boolean);
+  if (selId) state.sel = Math.max(0, state.entries.findIndex(e => e.id === selId));
+  tabs(); fill(); save();
+}
+function orderList(focus) {
+  const ol = $("order"); ol.textContent = "";
+  state.entries.forEach((e, i) => {
+    const li = document.createElement("li"); li.dataset.id = e.id;
+    const grip = document.createElement("button"); grip.type = "button"; grip.className = "grip"; grip.textContent = "\u2630"; grip.setAttribute("aria-label", "Drag " + (e.name || "this friend") + " to another place");
+    const num = document.createElement("span"); num.className = "num"; num.textContent = i + 1;
+    const dot = document.createElement("i"); dot.style.background = DOT[e.style];
+    const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = e.name || "No name yet";
+    const mk = (label, sym, d, off) => { const b = document.createElement("button"); b.type = "button"; b.className = "mv"; b.textContent = sym; b.disabled = off; b.dataset.k = e.id + d;
+      b.setAttribute("aria-label", "Move " + (e.name || "this friend") + " " + label);
+      b.onclick = () => { const ids = state.entries.map(x => x.id), j = i + d; [ids[i], ids[j]] = [ids[j], ids[i]]; reorder(ids); orderList(e.id + d); }; return b; };
+    grip.addEventListener("pointerdown", ev => startDrag(ev, li));
+    li.append(grip, num, dot, nm, mk("earlier", "\u2191", -1, i === 0), mk("later", "\u2193", 1, i === state.entries.length - 1));
+    ol.append(li);
+  });
+  if (focus) { const b = [...ol.querySelectorAll(".mv")].find(x => x.dataset.k === focus && !x.disabled) || [...ol.querySelectorAll(".mv")].find(x => x.dataset.k.startsWith(focus.replace(/-?1$/, "")) && !x.disabled); if (b) b.focus(); }
+}
+function startDrag(ev, li) {
+  ev.preventDefault(); const ol = $("order"); li.classList.add("dragging");
+  const moveTo = e => {
+    for (const other of ol.children) {
+      if (other === li) continue; const r = other.getBoundingClientRect();
+      if (e.clientY > r.top && e.clientY < r.bottom) { ol.insertBefore(li, e.clientY < r.top + r.height / 2 ? other : other.nextSibling); break; }
+    }
+  };
+  const end = () => { removeEventListener("pointermove", moveTo); removeEventListener("pointerup", end); removeEventListener("pointercancel", end);
+    reorder([...ol.children].map(x => x.dataset.id)); orderList(); };
+  addEventListener("pointermove", moveTo); addEventListener("pointerup", end); addEventListener("pointercancel", end);
+}
+$("arrangeBtn").onclick = () => { const a = $("arrange"); a.hidden = !a.hidden; if (!a.hidden) { orderList(); a.scrollIntoView({ block: "nearest" }); } };
+$("arrangeDone").onclick = () => { $("arrange").hidden = true; };
+function move(d) { const i = state.sel, j = i + d; if (typeof i !== "number" || j < 0 || j >= state.entries.length) return; const a = state.entries; [a[i], a[j]] = [a[j], a[i]]; state.sel = j; tabs(); fill(); save(); }
+$("up").onclick = () => move(-1); $("down").onclick = () => move(1);
+let delArmed = 0;
+function resetDel() { delArmed = 0; $("del").textContent = "Delete this friend"; }
+$("del").onclick = async () => {
+  const e = cur(); if (!e || e.kind) return;
+  if (!delArmed) { delArmed = 1; $("del").textContent = "Press again to delete"; setTimeout(resetDel, 4000); return; }
+  forget(e.id); memBlobs.delete(e.id); try { await idb.del(e.id); } catch (x) {}
+  state.entries.splice(state.sel, 1); if (!state.entries.length) state.entries.push(blank(1));
+  state.sel = Math.min(state.sel, state.entries.length - 1); tabs(); fill(); save();
+};
+$("pick").onclick = () => $("file").click();
+$("file").addEventListener("change", async ev => {
+  const f = ev.target.files[0], e = cur(); ev.target.value = ""; if (!f || !e) return;
+  $("pick").disabled = true; $("pick").textContent = "Adding photo";
+  try {
+    const blob = await importPhoto(f); forget(e.id); await putBlob(e.id, blob);
+    e.hasPhoto = true; e.zoom = 1; e.px = .5; e.py = .5; edited(e); save();
+  } catch (x) { showWarn("That photo could not be opened. Try a JPG or PNG version of it."); }
+  $("pick").disabled = false; tabs(); fill();
+});
+$("dropPhoto").onclick = async () => { const e = cur(); if (!e) return; forget(e.id); memBlobs.delete(e.id); try { await idb.del(e.id); } catch (x) {} e.hasPhoto = false; save(); tabs(); fill(); };
+// drag the photo with a mouse; touch uses the sliders so the page can still scroll
+(() => {
+  const cv = $("cPhoto"); let on = null;
+  cv.addEventListener("pointerdown", ev => { const e = cur(); if (ev.pointerType !== "mouse" || !e || !e.hasPhoto) return; on = { x: ev.clientX, y: ev.clientY }; cv.setPointerCapture(ev.pointerId); });
+  cv.addEventListener("pointermove", ev => {
+    const e = cur(); if (!on || !e) return; const k = cv.clientWidth / DW;
+    if (e._ex > 1) e.px = Math.min(1, Math.max(0, e.px - (ev.clientX - on.x) / (e._ex * k)));
+    if (e._ey > 1) e.py = Math.min(1, Math.max(0, e.py - (ev.clientY - on.y) / (e._ey * k)));
+    on = { x: ev.clientX, y: ev.clientY }; $("p-x").value = e.px; $("p-y").value = e.py; render();
+  });
+  const end = () => { if (on) { on = null; save(); } };
+  cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
+})();
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(render, 150); });
+
+/* ---------- PDF + backup ---------- */
+const dl = window.claude && window.claude.use ? window.claude.use("downloads").catch(() => null) : Promise.resolve(null);
+const status = t => { $("status").textContent = t; };
+const NO_SAVE = "Saving files is not available in this view. Open the scrapbook in Claude in a browser on a computer and try again.";
+// Outside Claude (the page opened as a plain file or on your own website) files save as ordinary browser downloads.
+const STANDALONE = !(window.claude && window.claude.use);
+function plainDownload(filename, data) {
+  const url = URL.createObjectURL(data instanceof Blob ? data : new Blob([data])), a = document.createElement("a");
+  a.href = url; a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000); return true;
+}
+async function offer(filename, data) {
+  if (STANDALONE) return plainDownload(filename, data);
+  const d = await Promise.race([dl, new Promise(r => setTimeout(() => r(null), 8000))]);
+  if (!d) { status(NO_SAVE); return false; }
+  try { await d.save({ filename, data }); return true; }
+  catch (err) {
+    const c = err && err.code;
+    status(c === "declined" ? "Not saved. Press the save button when you are ready."
+      : c === "rate_limited" ? "A save window is already open, or there were too many in a row. Wait a moment and press save again."
+      : c === "too_large" ? "The file is too large for this app. Choose Proof quality or A5 and make it again."
+      : NO_SAVE);
+    return false;
+  }
+}
+for (const [id, k] of [["x-size", "size"], ["x-dpi", "dpi"]]) $(id).addEventListener("change", ev => { state.x[k] = ev.target.value; save(); });
+for (const [id, k] of [["x-bleed", "bleed"], ["x-blank", "blank"]]) $(id).addEventListener("change", ev => { state.x[k] = ev.target.checked; save(); });
+$("openExport").onclick = () => { $("export").scrollIntoView({ behavior: "smooth", block: "start" }); $("makePdf").focus({ preventScroll: true }); };
+let pdfBlob = null;
+const blobOf = (cv, q) => new Promise((res, rej) => cv.toBlob(b => b ? res(b) : rej(new Error("encode")), "image/jpeg", q));
+$("makePdf").onclick = async () => {
+  if (!window.jspdf) { status("The PDF tool did not load. Check your connection and reload the page."); return; }
+  const btn = $("makePdf"); btn.disabled = true; $("savePdf").hidden = true; pdfBlob = null;
+  const prog = $("prog"); prog.hidden = false; prog.value = 0;
+  try {
+    const [mmW, mmH] = state.x.size === "A5" ? [148, 210] : [210, 297];
+    const bmm = state.x.bleed ? 3 : 0, W = mmW + 2 * bmm, H = mmH + 2 * bmm;
+    const px = Math.round(W / 25.4 * +state.x.dpi), bleed = bmm * DW / mmW;
+    const pdf = new window.jspdf.jsPDF({ unit: "mm", format: [W, H], orientation: "portrait", compress: false });
+    const list = [];
+    if (state.cover.on) list.push([state.cover, ["photo"]]);
+    state.entries.forEach((e, i) => list.push([e, ["photo", "msg"], i + 1]));
+    if (state.closing.on) list.push([state.closing, ["photo"]]);
+    const lead = !state.cover.on && state.x.blank;
+    const cv = document.createElement("canvas"), total = list.reduce((n, [, k]) => n + k.length, 0); let done = 0, first = !lead;
+    await ensureFonts(list.map(([e]) => allText(e)).join(" "));
+    for (const [e, kinds, i] of list) {
+      const img = e.hasPhoto ? await getPhoto(e.id) : null;
+      for (const kind of kinds) {
+        status(`Drawing page ${done + 1} of ${total}`);
+        drawPage(cv, e, kind, px, { final: true, img: kind === "photo" ? img : null, bleed, i, n: state.entries.length });
+        const bytes = new Uint8Array(await (await blobOf(cv, .9)).arrayBuffer());
+        if (!first) pdf.addPage([W, H], "portrait"); first = false;
+        pdf.addImage(bytes, "JPEG", 0, 0, W, H, undefined, "FAST");
+        prog.value = ++done / total; await new Promise(r => setTimeout(r, 0));
+      }
+    }
+    cv.width = cv.height = 1;
+    pdfBlob = pdf.output("blob");
+    const mb = (pdfBlob.size / 1048576).toFixed(1);
+    status(`PDF ready: ${total + (lead ? 1 : 0)} pages, ${mb} MB.`);
+    $("savePdf").hidden = false;
+    if (await offer("Scrapbook for Liz.pdf", pdfBlob)) status(`Saved the PDF (${mb} MB).`);
+  } catch (err) { status("The PDF could not be made. Try Proof quality, which needs less memory, or close other tabs and try again."); }
+  btn.disabled = false; prog.hidden = true; render();
+};
+$("savePdf").onclick = async () => { if (pdfBlob && await offer("Scrapbook for Liz.pdf", pdfBlob)) status("Saved the PDF."); };
+const toDataUrl = blob => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(blob); });
+$("backup").onclick = async () => {
+  status("Collecting texts and photos");
+  const photos = {};
+  for (const e of [state.cover, ...state.entries, state.closing]) if (e.hasPhoto) { const b = await getBlob(e.id); if (b) photos[e.id] = await toDataUrl(b); }
+  const data = new Blob([JSON.stringify({ app: "scrapbook-liz", v: 6, state: clean(), photos })], { type: "application/json" });
+  if (await offer("Scrapbook for Liz backup.json", data)) status("Backup saved. It holds the texts and the photos, so keep it somewhere private.");
+};
+$("restore").onclick = () => $("restoreFile").click();
+$("restoreFile").addEventListener("change", async ev => {
+  const f = ev.target.files[0]; ev.target.value = ""; if (!f) return;
+  try {
+    const j = JSON.parse(await f.text());
+    if (j.app !== "scrapbook-liz" || !j.state || !Array.isArray(j.state.entries)) throw new Error("format");
+    for (const [id, url] of Object.entries(j.photos || {})) {
+      if (typeof url !== "string" || !url.startsWith("data:image/")) continue;
+      const bin = atob(url.slice(url.indexOf(",") + 1)), u8 = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      forget(id); await putBlob(id, new Blob([u8], { type: "image/jpeg" }));
+    }
+    start(j.state); persist(); status(`Backup opened: ${state.entries.length} friends.`);
+  } catch (x) { status("That file is not a scrapbook backup."); }
+});
+
+/* ---------- boot ---------- */
+function start(data) {
+  let s = data && Array.isArray(data.entries) && data.entries.length ? data : null;
+  if (!s) { try { s = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { s = null; storageOk = false; } }
+  if (!s || !Array.isArray(s.entries) || !s.entries.length) s = { v: 6, sel: "cover", entries: samples() };
+  if ((s.v | 0) < 5) {   // the samples go out, the real submissions come in (once)
+    const have = new Set(s.entries.map(e => e.id));
+    s = { ...s, entries: [...s.entries.filter(e => !e.sample), ...samples().filter(e => !have.has(e.id))] };
+    if (s.closing && s.closing.sample) s.closing = { ...s.closing, message: "", sample: false };
+    if (typeof s.sel === "number") s.sel = 0;
+  }
+  if ((s.v | 0) < 6) {   // first names only
+    const first = { "Faye Blake": "Faye", "Ron Huijsman": "Ron", "Vera Draper": "Vera" };
+    s = { ...s, entries: s.entries.map(e => first[e.name] ? { ...e, name: first[e.name] } : e) };
+  }
+  const old = (s.v | 0) < 2, str = (o, k) => String(o[k] ?? "");
+  const norm = e => ({ ...e, name: str(e, "name"), message: str(e, "message"), song: str(e, "song"), artist: str(e, "artist"), caption: str(e, "caption") });
+  const sel = s.sel === "cover" || s.sel === "closing" ? s.sel : Math.min(Math.max(0, s.sel | 0), s.entries.length - 1);
+  state = { v: 6, sel,
+    x: old ? { ...X_DEF, dpi: (s.x && s.x.dpi) || "300" } : { ...X_DEF, ...(s.x || {}) },
+    cover: norm({ ...coverDef(), ...(s.cover || {}), ...((s.v | 0) < 3 ? COVER_TEXT : {}), id: "cover", kind: "cover" }),
+    closing: norm({ ...closingDef(), ...(s.closing || {}), id: "closing", kind: "closing", link: String((s.closing && s.closing.link) ?? "") }),
+    entries: s.entries.map(e => { const n = norm({ ...blank(1), ...e, style: [1, 2, 3].includes(+e.style) ? +e.style : 1 }); delete n.kind; return n; }) };
+  if (s.closing && !s.closing.sample) delete state.closing.sample;
+  if ((s.v | 0) < 4 && state.cover.name === "Elizabeth") state.cover.name = "Liz";
+  $("x-size").value = state.x.size; $("x-dpi").value = state.x.dpi; $("x-bleed").checked = !!state.x.bleed; $("x-blank").checked = !!state.x.blank;
+  tabs(); fill();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
+}
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(clean);
+if (hot && hot.ready) hot.ready(start); else start((hot && hot.data) || {});
+addEventListener("claude:export", ev => ev.detail.setRows("#entries", state.entries.map((e, i) => ({ "#": String(i + 1), Name: e.name, Message: e.message, Song: e.song, Artist: e.artist, Photo: e.hasPhoto ? "yes" : "no" }))));
+</script>
+</body>
+</html>
