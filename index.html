@@ -389,14 +389,16 @@ const idb = (() => {
   }));
   return { get: k => tx("readonly", s => s.get(k)), put: (k, v) => tx("readwrite", s => s.put(v, k)), del: k => tx("readwrite", s => s.delete(k)) };
 })();
+// A step that never answers (it happens on phones that are short of memory) must not leave the page waiting for ever.
+const within = (p, ms, what) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(what + " timed out")), ms))]);
 const memBlobs = new Map();           // fallback when IndexedDB is unavailable
 const decoded = new Map();            // small cache of decoded photos
 async function getBlob(id) {
   if (memBlobs.has(id)) return memBlobs.get(id);
-  try { return await idb.get(id); } catch (e) { return null; }
+  try { return await within(idb.get(id), 10000, "read"); } catch (e) { return null; }
 }
 async function putBlob(id, blob) {
-  try { await idb.put(id, blob); memBlobs.delete(id); }
+  try { await within(idb.put(id, blob), 10000, "store"); memBlobs.delete(id); }
   catch (e) { memBlobs.set(id, blob); storageOk = false; showWarn("This browser cannot store photos between visits. They stay until you close the page, so make the PDF in this session."); }
 }
 function decode(blob) {
@@ -420,16 +422,23 @@ async function getPhoto(id) {
   return img;
 }
 function forget(id) { const o = decoded.get(id); if (o && o.close) o.close(); decoded.delete(id); }
+// One canvas is reused for every photo and shrunk again afterwards. Phones cap the canvas memory a page may hold,
+// and a fresh large canvas per photo ran into that cap after a handful of photos.
+let importCanvas;
 async function importPhoto(file) {
   let src;
-  try { src = self.createImageBitmap ? await createImageBitmap(file, { imageOrientation: "from-image" }) : await viaImg(file); }
-  catch (e) { src = await viaImg(file); }
+  try { src = self.createImageBitmap ? await within(createImageBitmap(file, { imageOrientation: "from-image" }), 20000, "decode") : await within(viaImg(file), 20000, "decode"); }
+  catch (e) { src = await within(viaImg(file), 20000, "decode"); }
   const w = src.width || src.naturalWidth, h = src.height || src.naturalHeight;
   const k = Math.min(1, 2400 / Math.max(w, h));
-  const c = document.createElement("canvas"); c.width = Math.round(w * k); c.height = Math.round(h * k);
-  const g = c.getContext("2d"); g.fillStyle = "#FFFFFF"; g.fillRect(0, 0, c.width, c.height); g.drawImage(src, 0, 0, c.width, c.height);
-  if (src.close) src.close();
-  return new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error("encode")), "image/jpeg", .92));
+  const c = importCanvas || (importCanvas = document.createElement("canvas"));
+  try {
+    c.width = Math.round(w * k); c.height = Math.round(h * k);
+    const g = c.getContext("2d"); if (!g) throw new Error("canvas");
+    g.fillStyle = "#FFFFFF"; g.fillRect(0, 0, c.width, c.height); g.drawImage(src, 0, 0, c.width, c.height);
+    const blob = await within(new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error("encode")), "image/jpeg", .92)), 20000, "encode");
+    return { blob, ar: w / h };
+  } finally { if (src.close) src.close(); c.width = c.height = 1; }
 }
 
 /* ---------- drawing (design space 583 x 824.5, same ratio as A4/A5) ---------- */
@@ -883,12 +892,14 @@ $("file").addEventListener("change", async ev => {
   const f = ev.target.files[0], e = cur(); ev.target.value = ""; if (!f || !e) return;
   $("pick").disabled = true; $("pick").textContent = "Adding photo";
   try {
-    const blob = await importPhoto(f); forget(e.id); await putBlob(e.id, blob);
-    e.hasPhoto = true; e.zoom = 1; e.px = .5; e.py = .5; e.shape = "auto"; delete e.ar;
-    try { const b = await createImageBitmap(blob); e.ar = b.width / b.height; b.close && b.close(); } catch (x) {}
-    edited(e); save();
-  } catch (x) { showWarn("That photo could not be opened. Try a JPG or PNG version of it."); }
-  $("pick").disabled = false; tabs(); fill();
+    const { blob, ar } = await importPhoto(f); forget(e.id); await putBlob(e.id, blob);
+    e.hasPhoto = true; e.zoom = 1; e.px = .5; e.py = .5; e.shape = "auto"; e.ar = ar;
+    edited(e); save(); if (storageOk) $("warn").hidden = true;
+  } catch (x) {
+    console.error("photo", x);
+    showWarn(/timed out|canvas|encode/.test(String(x && x.message)) ? "The photo could not be added: this device ran short of memory. Reload the page (your work is kept) and choose the photo again."
+      : "That photo could not be opened. Try a JPG or PNG version of it.");
+  } finally { $("pick").disabled = false; tabs(); fill(); }
 });
 $("dropPhoto").onclick = async () => { const e = cur(); if (!e) return; forget(e.id); memBlobs.delete(e.id); try { await idb.del(e.id); } catch (x) {} e.hasPhoto = false; save(); tabs(); fill(); };
 // drag the photo with a mouse; touch uses the sliders so the page can still scroll
