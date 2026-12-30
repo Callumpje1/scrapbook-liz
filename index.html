@@ -86,6 +86,7 @@ button:disabled{opacity:.5;cursor:default}
 .styles button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .photoBox{border:1px dashed var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px}
 .photoBox input[type=range]{width:100%}
+.photoBox select{border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg)}
 .photoBox .sl{display:grid;grid-template-columns:86px 1fr;gap:8px;align-items:center;font-size:13px;font-weight:500;color:var(--muted)}
 .small{font-size:13px;padding:7px 10px}
 .danger{color:var(--danger)}
@@ -155,6 +156,7 @@ button:disabled{opacity:.5;cursor:default}
         <input type="file" id="file" accept="image/*" hidden>
       </div>
       <div id="photoCtl" hidden>
+        <div class="sl"><span>Frame</span><select id="p-shape" aria-label="Shape of the photo frame"><option value="auto">Automatic, follows the photo</option><option value="portrait">Upright</option><option value="landscape">Wide</option><option value="square">Square</option></select></div>
         <div class="sl"><span>Zoom</span><input type="range" id="p-zoom" min="1" max="3" step="0.01" aria-label="Zoom photo"></div>
         <div class="sl"><span>Left / right</span><input type="range" id="p-x" min="0" max="1" step="0.005" aria-label="Move photo left or right"></div>
         <div class="sl"><span>Up / down</span><input type="range" id="p-y" min="0" max="1" step="0.005" aria-label="Move photo up or down"></div>
@@ -592,15 +594,28 @@ function flowPage(c, e, o, n) {
   lastFit = f.ok; lastSize = f.size;
 }
 // Photos are kept modest, with wide margins and no frame, so modest picture quality still prints well.
+// The photo frame follows the photo: upright, wide or square, so a wide photo is not cut down to a narrow slice.
+// "auto" reads the shape from the photo itself; the Frame menu overrides it. Every frame is centred on the same point of the page.
+const FRAME = { portrait: [320, 410], landscape: [440, 320], square: [380, 380] };
+const ARCH = { portrait: [310, 440, 155], landscape: [440, 330, 120], square: [370, 390, 140] };   // width, height, radius of the top corners
+const FCX = 291.5, FCY = 412;
+function shapeOf(e, o) {
+  const img = o && o.img; if (img) e.ar = (img.width || img.naturalWidth) / (img.height || img.naturalHeight);
+  if (e.shape && e.shape !== "auto") return e.shape;
+  return !e.ar ? "portrait" : e.ar > 1.15 ? "landscape" : e.ar < .87 ? "portrait" : "square";
+}
+function plainPhoto(c, e, o) { const [w, h] = FRAME[shapeOf(e, o)]; photo(c, e, o, FCX - w / 2, FCY - h / 2, w, h, T.slot); }
 const PAGES = {
-  1: { photo(c, e, o) { photo(c, e, o, 131.5, 207, 320, 410, T.slot); }, msg: messagePage },
+  1: { photo: plainPhoto, msg: messagePage },
   2: {  // Stone: the photo has an arched top
     photo(c, e, o) {
-      c.save(); c.beginPath(); c.moveTo(136.5, 632); c.lineTo(136.5, 347); c.arc(291.5, 347, 155, Math.PI, 0); c.lineTo(446.5, 632); c.closePath(); c.clip();
-      photo(c, e, o, 136.5, 192, 310, 440, T.slot); c.restore();
+      const [w, h, r] = ARCH[shapeOf(e, o)], x = FCX - w / 2, y = FCY - h / 2;
+      c.save(); c.beginPath(); c.moveTo(x, y + h); c.lineTo(x, y + r); c.arc(x + r, y + r, r, Math.PI, 1.5 * Math.PI); c.lineTo(x + w - r, y);
+      c.arc(x + w - r, y + r, r, 1.5 * Math.PI, 0); c.lineTo(x + w, y + h); c.closePath(); c.clip();
+      photo(c, e, o, x, y, w, h, T.slot); c.restore();
     }, msg: messagePage
   },
-  3: { photo(c, e, o) { photo(c, e, o, 131.5, 207, 320, 410, T.slot); }, msg: messagePage }
+  3: { photo: plainPhoto, msg: messagePage }
 };
 // Cover art: the crane's vector paths, read from the SVG in the page, so it stays sharp at any print size.
 const CRANE = (() => {
@@ -780,7 +795,7 @@ function fill() {
   const thing = e.kind === "closing" ? "Spotify Code picture" : "photo";
   $("photoCtl").hidden = !e.hasPhoto || e.kind === "closing"; $("dropPhoto").hidden = !e.hasPhoto; $("dropPhoto").textContent = "Remove " + thing;
   $("pick").textContent = (e.hasPhoto ? "Change " : e.kind === "closing" ? "Add " : "Choose ") + thing;
-  $("p-zoom").value = e.zoom; $("p-x").value = e.px; $("p-y").value = e.py;
+  $("p-shape").value = e.shape || "auto"; $("p-zoom").value = e.zoom; $("p-x").value = e.px; $("p-y").value = e.py;
   $("cPhoto").classList.toggle("drag", !!e.hasPhoto && e.kind !== "closing");
   $("f-message").style.minHeight = k === "cover" ? "70px" : "";
   $("up").disabled = state.sel === 0; $("down").disabled = state.sel === state.entries.length - 1;
@@ -800,6 +815,7 @@ function edited(e) { if (e.sample) { delete e.sample; } }
 for (const [id, k] of [["f-name", "name"], ["f-message", "message"], ["f-song", "song"], ["f-artist", "artist"], ["f-caption", "caption"]]) {
   $(id).addEventListener("input", ev => { const e = cur(); if (!e) return; e[k] = ev.target.value; edited(e); if (k === "name") tabs(); render(); save(); });
 }
+$("p-shape").addEventListener("change", ev => { const e = cur(); if (!e || e.kind) return; e.shape = ev.target.value; render(); save(); });
 for (const [id, k] of [["p-zoom", "zoom"], ["p-x", "px"], ["p-y", "py"]]) {
   $(id).addEventListener("input", ev => { const e = cur(); if (!e) return; e[k] = +ev.target.value; render(); save(); });
 }
@@ -868,7 +884,9 @@ $("file").addEventListener("change", async ev => {
   $("pick").disabled = true; $("pick").textContent = "Adding photo";
   try {
     const blob = await importPhoto(f); forget(e.id); await putBlob(e.id, blob);
-    e.hasPhoto = true; e.zoom = 1; e.px = .5; e.py = .5; edited(e); save();
+    e.hasPhoto = true; e.zoom = 1; e.px = .5; e.py = .5; e.shape = "auto"; delete e.ar;
+    try { const b = await createImageBitmap(blob); e.ar = b.width / b.height; b.close && b.close(); } catch (x) {}
+    edited(e); save();
   } catch (x) { showWarn("That photo could not be opened. Try a JPG or PNG version of it."); }
   $("pick").disabled = false; tabs(); fill();
 });
