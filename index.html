@@ -161,7 +161,7 @@ button:disabled{opacity:.5;cursor:default}
         <div class="sl"><span>Left / right</span><input type="range" id="p-x" min="0" max="1" step="0.005" aria-label="Move photo left or right"></div>
         <div class="sl"><span>Up / down</span><input type="range" id="p-y" min="0" max="1" step="0.005" aria-label="Move photo up or down"></div>
       </div>
-      <label id="capLabel">Photo caption<input type="text" id="f-caption" autocomplete="off" placeholder="A few words under the photo"></label>
+      <label id="capLabel">Caption under the photo<input type="text" id="f-caption" autocomplete="off" placeholder="Optional, for example your names"></label>
     </div>
     <div class="row" id="entryActs">
       <button type="button" class="small" id="up">Move earlier</button>
@@ -208,6 +208,7 @@ progress{width:100%;height:10px;accent-color:var(--accent)}
     <div class="muted">Fotofabriek takes two files in its PDF uploader: the inside pages and the cover. The inside starts with the introduction on the first right-hand page; the cover is one wide sheet with the back, the spine and the front.</div>
     <label>Spine width in mm<input type="number" id="ff-spine" min="6" max="40" step="1" inputmode="numeric" placeholder="auto" aria-describedby="ffInfo"></label>
     <div class="muted" id="ffInfo"></div>
+    <label class="chk"><input type="checkbox" id="ff-title"> Put the cover title on the spine, reading from top to bottom</label>
     <div class="row">
       <button id="ffInside">Make inside PDF</button>
       <button id="ffCover">Make cover PDF</button>
@@ -372,10 +373,12 @@ const closingDef = () => ({ ...blank(2), id: "closing", kind: "closing", on: tru
 // The introduction sits on the first right-hand page, facing a blank left page, so every photo after it still falls on a left page.
 const introDef = () => ({ ...blank(1), id: "intro", kind: "intro", on: true, sample: true, name: "For Liz", song: "Happy birthday", artist: "",
   message: "For your seventieth birthday we asked the people who love you for three things: a few words, a photo of you together, and a song that reminds them of you.\n\nThis book is what came back. Every friend has a spread of their own, and all of their songs are gathered in one playlist on the last page." });
-const X_DEF = { size: "A5", dpi: "300", bleed: true, blank: false };
-let state = { v: 6, sel: "cover", entries: [], cover: coverDef(), intro: introDef(), closing: closingDef(), x: { ...X_DEF } };
+// A photo of the people who made the book, on the page facing the closing page. It is part of the book only once a photo is chosen.
+const makersDef = () => ({ ...blank(1), id: "makers", kind: "makers", on: true });
+const X_DEF = { size: "A5", dpi: "300", bleed: true, blank: false, spineTitle: true };
+let state = { v: 6, sel: "cover", entries: [], cover: coverDef(), intro: introDef(), makers: makersDef(), closing: closingDef(), x: { ...X_DEF } };
 const strip = ({ _ex, _ey, ...e }) => e;
-const clean = () => ({ ...state, entries: state.entries.map(strip), cover: strip(state.cover), intro: strip(state.intro), closing: strip(state.closing) });
+const clean = () => ({ ...state, entries: state.entries.map(strip), cover: strip(state.cover), intro: strip(state.intro), makers: strip(state.makers), closing: strip(state.closing) });
 let storageOk = true;
 function persist() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { storageOk = false; showWarn(); }
@@ -693,6 +696,14 @@ PAGES.intro = {
     field(c, o, e.artist, "", "400 ", SANS, 12, 9, 150, ML, base, "left", T.muted);
   }
 };
+PAGES.makers = {
+  photo(c, e, o) {
+    plainPhoto(c, e, o);
+    const line = e.caption.trim(), [, h] = FRAME[shapeOf(e)];
+    if (line) txt(c, line, FCX, FCY + h / 2 + 38, "italic 400 ", fit(c, line, "italic 400 ", SERIF, 22, 13, MR - ML), SERIF, T.muted, "center");
+    else if (!o.final) txt(c, "Caption", FCX, FCY + h / 2 + 38, "italic 400 ", 22, SERIF, T.muted, "center", .38);
+  }
+};
 PAGES.closing = {
   photo(c, e, o) {
     const code = e.hasPhoto || o.img, url = cleanLink(e.link), q = !code && url ? qrFor(url) : null, extra = q || code;
@@ -724,7 +735,7 @@ function drawPage(canvas, e, kind, pxWidth, o = {}) {
   const b = o.bleed || 0; S = pxWidth / (DW + 2 * b);
   canvas.width = Math.round(pxWidth); canvas.height = Math.round((DH + 2 * b) * S);
   const c = canvas.getContext("2d");
-  T = e.kind === "cover" ? THEME[3] : e.kind === "closing" || e.kind === "intro" ? THEME[1] : THEME[e.style] || THEME[1];
+  T = e.kind === "cover" ? THEME[3] : e.kind === "closing" || e.kind === "intro" || e.kind === "makers" ? THEME[1] : THEME[e.style] || THEME[1];
   c.setTransform(S, 0, 0, S, 0, 0); c.fillStyle = T.bg; c.fillRect(0, 0, DW + 2 * b, DH + 2 * b);
   c.translate(b, b); c.textBaseline = "alphabetic"; c.textAlign = "left";
   if (kind.startsWith("flow")) flowPage(c, e, o, +kind.slice(4));
@@ -742,11 +753,11 @@ function ensureFonts(text) {
 const allText = e => [e.name, e.message, e.song, e.artist, e.caption].join(" ");
 
 /* ---------- editor ---------- */
-const cur = () => state.sel === "cover" ? state.cover : state.sel === "intro" ? state.intro : state.sel === "closing" ? state.closing : state.entries[state.sel];
+const cur = () => state.sel === "cover" ? state.cover : state.sel === "intro" ? state.intro : state.sel === "makers" ? state.makers : state.sel === "closing" ? state.closing : state.entries[state.sel];
 let renderToken = 0;
 async function render() {
   const e = cur(), t = ++renderToken; if (!e) return;
-  $("capPhoto").textContent = e.kind === "cover" ? "Cover" : e.kind === "intro" ? (state.cover.on ? "Left page, left blank" : "Introduction") : e.kind === "closing" ? "Closing page" : "Left page";
+  $("capPhoto").textContent = e.kind === "cover" ? "Cover" : e.kind === "intro" ? (state.cover.on ? "Left page, left blank" : "Introduction") : e.kind === "closing" ? "Closing page" : e.kind === "makers" ? "Left page, facing the closing page" : "Left page";
   const w = Math.min(1100, Math.round(($("cPhoto").clientWidth || 400) * (window.devicePixelRatio || 1)));
   const pos = e.kind ? {} : { i: state.sel + 1, n: state.entries.length };
   const paint = img => {
@@ -772,7 +783,7 @@ function note(e) {
 }
 function count() {
   const n = state.entries.length, withPhoto = state.entries.filter(e => e.hasPhoto).length;
-  const pages = state.entries.reduce((t, e) => t + kindsOf(e).length, 0) + (state.cover.on ? 1 : 0) + (state.intro.on ? kindsOf(state.intro).length : 0) + (state.closing.on ? 1 : 0);
+  const pages = state.entries.reduce((t, e) => t + kindsOf(e).length, 0) + (state.cover.on ? 1 : 0) + (state.intro.on ? kindsOf(state.intro).length : 0) + (state.makers.hasPhoto ? 1 : 0) + (state.closing.on ? 1 : 0);
   $("count").textContent = `${n} friend${n === 1 ? "" : "s"}, ${pages} pages, ${withPhoto} with a photo. Photo on the left, words and song on the right.`;
   ffInfo();
 }
@@ -787,6 +798,7 @@ function ffPages() {   // the inside pages, in order: [entry, kinds]; null is a 
   const list = [];
   list.push(state.intro.on ? [state.intro, ["photo"]] : null);   // without an introduction a blank first page keeps photos on the left
   state.entries.forEach(e => list.push([e, kindsOf(e)]));
+  if (state.makers.hasPhoto) list.push([state.makers, ["photo"]]);
   if (state.closing.on) list.push([state.closing, ["photo"]]);
   const n = list.reduce((t, x) => t + (x ? x[1].length : 1), 0);
   if (n % 2) list.push(null);                                     // pages come in twos
@@ -814,6 +826,7 @@ function tabs() {
   tab("cover", DOT[3], "", "Cover", state.cover.on ? "" : "left out");
   tab("intro", DOT[1], "", "Introduction", !state.intro.on ? "left out" : state.intro.sample ? "sample" : "");
   state.entries.forEach((e, i) => tab(i, DOT[e.style], i + 1, e.name || "No name yet", e.sample ? "sample" : ""));
+  tab("makers", DOT[1], "", "Photo of us", state.makers.hasPhoto ? "" : "no photo yet");
   tab("closing", DOT[1], "", "Closing page", !state.closing.on ? "left out" : state.closing.sample ? "sample" : "");
   count();
   const opens = state.cover.on || state.intro.on;
@@ -826,15 +839,18 @@ const LABELS = {
   entry: ["Name", "Message", "Song", "Artist", "Who is it from?", "Their words for Liz", "Song title", "Artist"],
   cover: ["Title", "Subtitle", "", "", "Liz", "Seventy  \u2022  16-01-2027", "", ""],
   intro: ["Heading", "Message", "Sign-off", "Bottom line", "For Liz", "How this book came about", "Happy birthday", "Optional, for example a date"],
+  makers: ["", "", "", "", "", "", "", ""],
   closing: ["Heading", "Message", "Sign-off", "Bottom line", "From all of us", "A last word from the family", "With all our love", "Optional, for example a date"]
 };
 function fill() {
   const e = cur(); $("form").style.opacity = e ? 1 : .4; if (!e) return;
   const k = e.kind || "entry", L = LABELS[k];
+  const mk = k === "makers";
+  $("f-name").closest("label").hidden = mk; $("f-message").closest("label").hidden = mk;
   ["l-name", "l-message", "l-song", "l-artist"].forEach((id, i) => $(id).textContent = L[i]);
   ["f-name", "f-message", "f-song", "f-artist"].forEach((id, i) => $(id).placeholder = L[i + 4]);
-  $("includeRow").hidden = !e.kind; $("f-on").checked = !!e.on; $("l-on").textContent = k === "cover" ? "Include the cover in the PDF" : k === "intro" ? "Include the introduction in the PDF" : "Include the closing page in the PDF";
-  $("styleRow").hidden = !!e.kind; $("entryActs").hidden = !!e.kind; $("sizeRow").hidden = k === "cover"; $("capLabel").hidden = true; $("songRow").hidden = k === "cover"; $("photoBox").hidden = k === "cover" || k === "intro"; $("linkBox").hidden = k !== "closing";
+  $("includeRow").hidden = !e.kind || mk; $("f-on").checked = !!e.on; $("l-on").textContent = k === "cover" ? "Include the cover in the PDF" : k === "intro" ? "Include the introduction in the PDF" : "Include the closing page in the PDF";
+  $("styleRow").hidden = !!e.kind; $("entryActs").hidden = !!e.kind; $("sizeRow").hidden = k === "cover" || mk; $("capLabel").hidden = !mk; $("songRow").hidden = k === "cover" || mk; $("photoBox").hidden = k === "cover" || k === "intro"; $("linkBox").hidden = k !== "closing";
   if (k === "closing") { $("f-link").value = e.link || ""; $("f-pl").value = e.caption; linkNote(e); }
   $("f-name").value = e.name; $("f-message").value = e.message; $("f-song").value = e.song; $("f-artist").value = e.artist; $("f-caption").value = e.caption;
   document.querySelectorAll("#styles button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.s === e.style));
@@ -861,7 +877,7 @@ function edited(e) { if (e.sample) { delete e.sample; } }
 for (const [id, k] of [["f-name", "name"], ["f-message", "message"], ["f-song", "song"], ["f-artist", "artist"], ["f-caption", "caption"]]) {
   $(id).addEventListener("input", ev => { const e = cur(); if (!e) return; e[k] = ev.target.value; edited(e); if (k === "name") tabs(); render(); save(); });
 }
-$("p-shape").addEventListener("change", ev => { const e = cur(); if (!e || e.kind) return; e.shape = ev.target.value; render(); save(); });
+$("p-shape").addEventListener("change", ev => { const e = cur(); if (!e || (e.kind && e.kind !== "makers")) return; e.shape = ev.target.value; render(); save(); });
 for (const [id, k] of [["p-zoom", "zoom"], ["p-x", "px"], ["p-y", "py"]]) {
   $(id).addEventListener("input", ev => { const e = cur(); if (!e) return; e[k] = +ev.target.value; render(); save(); });
 }
@@ -996,12 +1012,13 @@ async function makeBook(ff) {
     const px = Math.round(W / 25.4 * +state.x.dpi), bleed = bmm * DW / mmW;
     const pdf = new window.jspdf.jsPDF({ unit: "mm", format: [W, H], orientation: "portrait", compress: false });
     let list = [];
-    await ensureFonts([state.cover, state.intro, ...state.entries, state.closing].map(allText).join(" "));
+    await ensureFonts([state.cover, state.intro, ...state.entries, state.makers, state.closing].map(allText).join(" "));
     if (ff) list = ffPages().list.map(x => x || [state.intro, ["blank"]]);
     else {
       if (state.cover.on) list.push([state.cover, ["photo"]]);
       if (state.intro.on) list.push([state.intro, kindsOf(state.intro)]);
       state.entries.forEach((e, i) => list.push([e, kindsOf(e), i + 1]));
+      if (state.makers.hasPhoto) list.push([state.makers, ["photo"]]);
       if (state.closing.on) list.push([state.closing, ["photo"]]);
     }
     const lead = !ff && !state.cover.on && !state.intro.on && state.x.blank;
@@ -1038,6 +1055,14 @@ function drawCoverSheet(cv, dpi, spine) {
   c.setTransform(S, 0, 0, S, (front + (FF.panel - FF.art) / 2) * ppm, (FF.bleed + (FF.h - 2 * FF.bleed - artH) / 2) * ppm);
   c.textBaseline = "alphabetic"; c.textAlign = "left";
   PAGES.cover.photo(c, state.cover, { final: true });
+  // The title on the spine, small and centred, reading from top to bottom so it is upright when the book lies face up.
+  const title = state.cover.name.trim();
+  if (state.x.spineTitle && title && spine >= 6) {
+    const size = Math.min(spine * .5, 4.2);   // in mm: half the spine leaves room for a spine that lands a little off centre
+    c.setTransform(ppm, 0, 0, ppm, 0, 0); c.translate(FF.bleed + FF.panel + FF.hinge + spine / 2, FF.h / 2); c.rotate(Math.PI / 2);
+    c.font = `400 ${size}px ${SERIF}`; c.fillStyle = T.ink; c.textAlign = "center"; c.textBaseline = "middle"; spaced(c, size * .12);
+    c.fillText(title, 0, size * .04); spaced(c, 0); c.textBaseline = "alphabetic"; c.textAlign = "left";
+  }
   return W;
 }
 $("ffCover").onclick = async () => {
@@ -1050,17 +1075,18 @@ $("ffCover").onclick = async () => {
     const pdf = new window.jspdf.jsPDF({ unit: "mm", format: [W, FF.h], orientation: "landscape", compress: false });
     pdf.addImage(bytes, "JPEG", 0, 0, W, FF.h, undefined, "FAST");
     pdfBlob = pdf.output("blob"); pdfName = "Liz omslag.pdf"; $("savePdf").hidden = false;
-    if (await offer(pdfName, pdfBlob)) status(`Saved the cover PDF: ${W} × ${FF.h} mm, with a ${sp} mm spine.`);
+    if (await offer(pdfName, pdfBlob)) status(`Saved the cover PDF: ${W} × ${FF.h} mm, spine ${sp} mm.`);
   } catch (err) { status("The cover could not be made. Try Proof quality, which needs less memory, or close other tabs and try again."); }
   btn.disabled = false; render();
 };
+$("ff-title").addEventListener("change", ev => { state.x.spineTitle = ev.target.checked; save(); });
 $("ff-spine").addEventListener("input", ev => { state.x.spine = ev.target.value; ffInfo(); save(); });
 $("savePdf").onclick = async () => { if (pdfBlob && await offer(pdfName, pdfBlob)) status("Saved the PDF."); };
 const toDataUrl = blob => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(blob); });
 $("backup").onclick = async () => {
   status("Collecting texts and photos");
   const photos = {};
-  for (const e of [state.cover, ...state.entries, state.closing]) if (e.hasPhoto) { const b = await getBlob(e.id); if (b) photos[e.id] = await toDataUrl(b); }
+  for (const e of [state.cover, ...state.entries, state.makers, state.closing]) if (e.hasPhoto) { const b = await getBlob(e.id); if (b) photos[e.id] = await toDataUrl(b); }
   const data = new Blob([JSON.stringify({ app: "scrapbook-liz", v: 6, state: clean(), photos })], { type: "application/json" });
   if (await offer("Scrapbook for Liz backup.json", data)) status("Backup saved. It holds the texts and the photos, so keep it somewhere private.");
 };
@@ -1097,17 +1123,18 @@ function start(data) {
   }
   const old = (s.v | 0) < 2, str = (o, k) => String(o[k] ?? "");
   const norm = e => ({ ...e, name: str(e, "name"), message: str(e, "message"), song: str(e, "song"), artist: str(e, "artist"), caption: str(e, "caption") });
-  const sel = s.sel === "cover" || s.sel === "intro" || s.sel === "closing" ? s.sel : Math.min(Math.max(0, s.sel | 0), s.entries.length - 1);
+  const sel = s.sel === "cover" || s.sel === "intro" || s.sel === "makers" || s.sel === "closing" ? s.sel : Math.min(Math.max(0, s.sel | 0), s.entries.length - 1);
   state = { v: 6, sel,
     x: old ? { ...X_DEF, dpi: (s.x && s.x.dpi) || "300" } : { ...X_DEF, ...(s.x || {}) },
     cover: norm({ ...coverDef(), ...(s.cover || {}), ...((s.v | 0) < 3 ? COVER_TEXT : {}), id: "cover", kind: "cover" }),
     intro: norm({ ...introDef(), ...(s.intro || {}), id: "intro", kind: "intro", hasPhoto: false }),
+    makers: norm({ ...makersDef(), ...(s.makers || {}), id: "makers", kind: "makers" }),
     closing: norm({ ...closingDef(), ...(s.closing || {}), id: "closing", kind: "closing", link: String((s.closing && s.closing.link) ?? "") }),
     entries: s.entries.map(e => { const n = norm({ ...blank(1), ...e, style: [1, 2, 3].includes(+e.style) ? +e.style : 1 }); delete n.kind; return n; }) };
   if (s.closing && !s.closing.sample) delete state.closing.sample;
   if (s.intro && !s.intro.sample) delete state.intro.sample;
   if ((s.v | 0) < 4 && state.cover.name === "Elizabeth") state.cover.name = "Liz";
-  $("x-size").value = state.x.size; $("x-dpi").value = state.x.dpi; $("x-bleed").checked = !!state.x.bleed; $("x-blank").checked = !!state.x.blank; $("ff-spine").value = state.x.spine || "";
+  $("x-size").value = state.x.size; $("x-dpi").value = state.x.dpi; $("x-bleed").checked = !!state.x.bleed; $("x-blank").checked = !!state.x.blank; $("ff-spine").value = state.x.spine || ""; $("ff-title").checked = state.x.spineTitle !== false;
   tabs(); fill();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
 }
