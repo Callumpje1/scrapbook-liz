@@ -681,7 +681,7 @@ function cleanLink(raw) {
 }
 const qrCache = new Map();
 function qrFor(url) {
-  if (!qrCache.has(url)) { let q = null; try { q = self.qrcode(0, "M"); q.addData(url); q.make(); } catch (x) { q = null; } qrCache.set(url, q); }
+  if (!qrCache.has(url)) { let q = null; try { q = self.qrcode(0, "H"); q.addData(url); q.make(); } catch (x) { q = null; } qrCache.set(url, q); }
   return qrCache.get(url);
 }
 PAGES.intro = {
@@ -714,9 +714,21 @@ PAGES.closing = {
     const line = e.caption.trim();
     if (q) {
       rule(c, ML, MR, r2);
+      // The playlist code: round dots, square corner marks, and a small heart in the middle.
+      // The code is made with the strongest error correction, so the heart may cover the few modules under it and it still scans.
       c.fillStyle = "#FFFFFF"; c.fillRect(ML, bandTop, band, band);
-      const n = q.getModuleCount(), m = (band - 20) / n; c.fillStyle = "#141922";
-      for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) c.fillRect(ML + 10 + k * m - .05, bandTop + 10 + r * m - .05, m + .1, m + .1);
+      const n = q.getModuleCount(), m = (band - 20) / n, x0 = ML + 10, y0 = bandTop + 10, mid = (n - 1) / 2, clear = n * .17;
+      const corner = (r, k) => (r < 7 && k < 7) || (r < 7 && k >= n - 7) || (r >= n - 7 && k < 7);
+      c.fillStyle = "#141922";
+      for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) {
+        if (!q.isDark(r, k) || Math.hypot(r - mid, k - mid) < clear) continue;
+        if (corner(r, k)) c.fillRect(x0 + k * m - .05, y0 + r * m - .05, m + .1, m + .1);
+        else { c.beginPath(); c.arc(x0 + (k + .5) * m, y0 + (r + .5) * m, m * .47, 0, 7); c.fill(); }
+      }
+      const hs = clear * m * 1.55, hx = x0 + n * m / 2, hy = y0 + n * m / 2 + hs * .07;
+      c.save(); c.translate(hx, hy); c.scale(hs, hs); c.fillStyle = T.accent; c.beginPath();
+      c.moveTo(0, .34); c.bezierCurveTo(-.56, -.02, -.52, -.46, -.25, -.46); c.bezierCurveTo(-.1, -.46, 0, -.36, 0, -.24);
+      c.bezierCurveTo(0, -.36, .1, -.46, .25, -.46); c.bezierCurveTo(.52, -.46, .56, -.02, 0, .34); c.fill(); c.restore();
       if (line) twoLines(c, line, ML + band + 26, bandTop + band / 2, "italic 400 ", 26, MR - ML - band - 26, T.ink);
     } else if (code) {   // the Spotify Code picture saved from Spotify, shown whole and uncropped
       rule(c, ML, MR, r2);
