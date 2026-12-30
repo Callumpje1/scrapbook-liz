@@ -182,6 +182,8 @@ button:disabled{opacity:.5;cursor:default}
 .export h2{font:500 28px/1 var(--hand);margin:0}
 .export .opts{display:flex;flex-wrap:wrap;gap:16px}
 .export .opts label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--muted)}
+.ff{border-top:1px solid var(--line);margin-top:16px;padding-top:16px;display:flex;flex-direction:column;gap:10px}
+.ff input{width:84px;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);margin-left:8px}
 .export select{border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg)}
 .export .chk{flex-direction:row!important;align-items:center;gap:8px!important;font-weight:400!important;color:var(--ink)!important;font-size:14px!important}
 progress{width:100%;height:10px;accent-color:var(--accent)}
@@ -200,6 +202,16 @@ progress{width:100%;height:10px;accent-color:var(--accent)}
     <button id="backup">Save backup file</button>
     <button id="restore">Open backup file</button>
     <input type="file" id="restoreFile" accept=".json,application/json" hidden>
+  </div>
+  <div class="ff">
+    <div style="font-weight:700">Fotofabriek, Fotoboek Hardcover A5 Staand</div>
+    <div class="muted">Fotofabriek takes two files in its PDF uploader: the inside pages and the cover. The inside starts with the introduction on the first right-hand page; the cover is one wide sheet with the back, the spine and the front.</div>
+    <label>Spine width in mm<input type="number" id="ff-spine" min="6" max="40" step="1" inputmode="numeric" placeholder="auto" aria-describedby="ffInfo"></label>
+    <div class="muted" id="ffInfo"></div>
+    <div class="row">
+      <button id="ffInside">Make inside PDF</button>
+      <button id="ffCover">Make cover PDF</button>
+    </div>
   </div>
   <progress id="prog" max="1" value="0" hidden></progress>
   <div class="muted" id="status" role="status">The PDF has the cover, the introduction, two pages per friend in the order shown above (a long message runs on over more pages), then the closing page. Empty fields and photo slots print blank.</div>
@@ -504,8 +516,9 @@ function message(c, e, o, x, top, w, h) {
   c.restore();
 }
 function photo(c, e, o, x, y, w, h, fill) {
-  c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); c.fillStyle = fill; c.fillRect(x, y, w, h);
   const img = o.img;
+  c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip();
+  if (img || !o.final) { c.fillStyle = fill; c.fillRect(x, y, w, h); }   // in print a friend without a photo gets a clean page, not an empty frame
   if (img) {
     const iw = img.width || img.naturalWidth, ih = img.height || img.naturalHeight;
     const k = Math.max(w / iw, h / ih) * (e.zoom || 1), dw = iw * k, dh = ih * k;
@@ -761,6 +774,30 @@ function count() {
   const n = state.entries.length, withPhoto = state.entries.filter(e => e.hasPhoto).length;
   const pages = state.entries.reduce((t, e) => t + kindsOf(e).length, 0) + (state.cover.on ? 1 : 0) + (state.intro.on ? kindsOf(state.intro).length : 0) + (state.closing.on ? 1 : 0);
   $("count").textContent = `${n} friend${n === 1 ? "" : "s"}, ${pages} pages, ${withPhoto} with a photo. Photo on the left, words and song on the right.`;
+  ffInfo();
+}
+/* Fotofabriek, Fotoboek Hardcover A5 Staand (their PDF uploader, December 2026).
+   Inside: single pages of 154 x 216 mm, 3 mm bleed included, 24 to 200 pages in steps of 2, page 1 on the right.
+   Cover: one sheet, 255 mm high and 348 mm plus the spine wide (354 at the 6 mm spine of a 24-page book), 19 mm bleed included on every side.
+   From left to right: bleed 19, back 145, hinge 10, spine, hinge 10, front 145, bleed 19. Nothing but colour belongs in the hinges. */
+const FF = { bleed: 19, panel: 145, hinge: 10, h: 255, art: 134, min: 24, max: 200 };
+// Spine by page count for the standard paper, from Fotofabriek's own list. Other papers can differ, so the field overrides it.
+const FF_SPINE = [[34, 6], [46, 7], [60, 8], [70, 9], [82, 10], [98, 11], [114, 12], [126, 13], [138, 14], [154, 15], [170, 16], [186, 17], [196, 18], [200, 19]];
+function ffPages() {   // the inside pages, in order: [entry, kinds]; null is a blank page
+  const list = [];
+  list.push(state.intro.on ? [state.intro, ["photo"]] : null);   // without an introduction a blank first page keeps photos on the left
+  state.entries.forEach(e => list.push([e, kindsOf(e)]));
+  if (state.closing.on) list.push([state.closing, ["photo"]]);
+  const n = list.reduce((t, x) => t + (x ? x[1].length : 1), 0);
+  if (n % 2) list.push(null);                                     // pages come in twos
+  return { list, n: n + n % 2 };
+}
+const ffSpine = n => { const v = +state.x.spine; return v >= 3 && v <= 60 ? v : (FF_SPINE.find(([max]) => n <= max) || FF_SPINE[FF_SPINE.length - 1])[1]; };
+function ffInfo() {
+  const { n } = ffPages(), sp = ffSpine(n), own = +state.x.spine >= 3;
+  $("ffInfo").textContent = (n < FF.min ? `${n} inside pages: Fotofabriek needs at least ${FF.min}. ` : n > FF.max ? `${n} inside pages: Fotofabriek takes at most ${FF.max}. ` : `${n} inside pages. `)
+    + `Spine ${sp} mm${own ? ", typed by you" : ", from their list for standard paper"}, so the cover file is ${2 * FF.bleed + 2 * FF.panel + 2 * FF.hinge + sp} × ${FF.h} mm. `
+    + "If the uploader asks for another cover width for your paper, type the spine it wants here and make the cover again.";
 }
 const DOT = { 1: "#F5F1E8", 2: "#D9D4C8", 3: "#1C2230" };
 function tabs() {
@@ -944,24 +981,30 @@ async function offer(filename, data) {
 for (const [id, k] of [["x-size", "size"], ["x-dpi", "dpi"]]) $(id).addEventListener("change", ev => { state.x[k] = ev.target.value; save(); });
 for (const [id, k] of [["x-bleed", "bleed"], ["x-blank", "blank"]]) $(id).addEventListener("change", ev => { state.x[k] = ev.target.checked; save(); });
 $("openExport").onclick = () => { $("export").scrollIntoView({ behavior: "smooth", block: "start" }); $("makePdf").focus({ preventScroll: true }); };
-let pdfBlob = null;
+let pdfBlob = null, pdfName = "Scrapbook for Liz.pdf";
 const blobOf = (cv, q) => new Promise((res, rej) => cv.toBlob(b => b ? res(b) : rej(new Error("encode")), "image/jpeg", q));
-$("makePdf").onclick = async () => {
+$("makePdf").onclick = () => makeBook(false);
+$("ffInside").onclick = () => makeBook(true);
+async function makeBook(ff) {
   if (!window.jspdf) { status("The PDF tool did not load. Check your connection and reload the page."); return; }
-  const btn = $("makePdf"); btn.disabled = true; $("savePdf").hidden = true; pdfBlob = null;
+  if (ff) { const { n } = ffPages(); if (n < FF.min || n > FF.max) { status(`Fotofabriek takes ${FF.min} to ${FF.max} inside pages; this book has ${n}.`); return; } }
+  const btn = $(ff ? "ffInside" : "makePdf"); btn.disabled = true; $("savePdf").hidden = true; pdfBlob = null;
   const prog = $("prog"); prog.hidden = false; prog.value = 0;
   try {
-    const [mmW, mmH] = state.x.size === "A5" ? [148, 210] : [210, 297];
-    const bmm = state.x.bleed ? 3 : 0, W = mmW + 2 * bmm, H = mmH + 2 * bmm;
+    const [mmW, mmH] = ff || state.x.size === "A5" ? [148, 210] : [210, 297];
+    const bmm = ff || state.x.bleed ? 3 : 0, W = mmW + 2 * bmm, H = mmH + 2 * bmm;
     const px = Math.round(W / 25.4 * +state.x.dpi), bleed = bmm * DW / mmW;
     const pdf = new window.jspdf.jsPDF({ unit: "mm", format: [W, H], orientation: "portrait", compress: false });
-    const list = [];
-    if (state.cover.on) list.push([state.cover, ["photo"]]);
+    let list = [];
     await ensureFonts([state.cover, state.intro, ...state.entries, state.closing].map(allText).join(" "));
-    if (state.intro.on) list.push([state.intro, kindsOf(state.intro)]);
-    state.entries.forEach((e, i) => list.push([e, kindsOf(e), i + 1]));
-    if (state.closing.on) list.push([state.closing, ["photo"]]);
-    const lead = !state.cover.on && !state.intro.on && state.x.blank;
+    if (ff) list = ffPages().list.map(x => x || [state.intro, ["blank"]]);
+    else {
+      if (state.cover.on) list.push([state.cover, ["photo"]]);
+      if (state.intro.on) list.push([state.intro, kindsOf(state.intro)]);
+      state.entries.forEach((e, i) => list.push([e, kindsOf(e), i + 1]));
+      if (state.closing.on) list.push([state.closing, ["photo"]]);
+    }
+    const lead = !ff && !state.cover.on && !state.intro.on && state.x.blank;
     const cv = document.createElement("canvas"), total = list.reduce((n, [, k]) => n + k.length, 0); let done = 0, first = !lead;
     for (const [e, kinds, i] of list) {
       const img = e.hasPhoto ? await getPhoto(e.id) : null;
@@ -977,13 +1020,42 @@ $("makePdf").onclick = async () => {
     cv.width = cv.height = 1;
     pdfBlob = pdf.output("blob");
     const mb = (pdfBlob.size / 1048576).toFixed(1);
+    pdfName = ff ? "Liz binnenwerk.pdf" : "Scrapbook for Liz.pdf";
     status(`PDF ready: ${total + (lead ? 1 : 0)} pages, ${mb} MB.`);
     $("savePdf").hidden = false;
-    if (await offer("Scrapbook for Liz.pdf", pdfBlob)) status(`Saved the PDF (${mb} MB).`);
+    if (await offer(pdfName, pdfBlob)) status(ff ? `Saved the inside PDF: ${total} pages of ${W} × ${H} mm, ${mb} MB. Now make the cover.` : `Saved the PDF (${mb} MB).`);
   } catch (err) { status("The PDF could not be made. Try Proof quality, which needs less memory, or close other tabs and try again."); }
   btn.disabled = false; prog.hidden = true; render();
+}
+// The cover sheet: Night all over, with the cover design on the front panel, a little smaller so its words stay 20 mm clear of every edge.
+function drawCoverSheet(cv, dpi, spine) {
+  const W = 2 * FF.bleed + 2 * FF.panel + 2 * FF.hinge + spine, ppm = dpi / 25.4;
+  cv.width = Math.round(W * ppm); cv.height = Math.round(FF.h * ppm);
+  const c = cv.getContext("2d"); T = THEME[3];
+  c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = T.bg; c.fillRect(0, 0, cv.width, cv.height);
+  const front = FF.bleed + FF.panel + 2 * FF.hinge + spine, artH = FF.art * DH / DW;
+  S = FF.art * ppm / DW;
+  c.setTransform(S, 0, 0, S, (front + (FF.panel - FF.art) / 2) * ppm, (FF.bleed + (FF.h - 2 * FF.bleed - artH) / 2) * ppm);
+  c.textBaseline = "alphabetic"; c.textAlign = "left";
+  PAGES.cover.photo(c, state.cover, { final: true });
+  return W;
+}
+$("ffCover").onclick = async () => {
+  if (!window.jspdf) { status("The PDF tool did not load. Check your connection and reload the page."); return; }
+  const btn = $("ffCover"); btn.disabled = true; $("savePdf").hidden = true; pdfBlob = null;
+  try {
+    await ensureFonts(allText(state.cover));
+    const sp = ffSpine(ffPages().n), cv = document.createElement("canvas"), W = drawCoverSheet(cv, +state.x.dpi, sp);
+    const bytes = new Uint8Array(await (await blobOf(cv, .92)).arrayBuffer()); cv.width = cv.height = 1;
+    const pdf = new window.jspdf.jsPDF({ unit: "mm", format: [W, FF.h], orientation: "landscape", compress: false });
+    pdf.addImage(bytes, "JPEG", 0, 0, W, FF.h, undefined, "FAST");
+    pdfBlob = pdf.output("blob"); pdfName = "Liz omslag.pdf"; $("savePdf").hidden = false;
+    if (await offer(pdfName, pdfBlob)) status(`Saved the cover PDF: ${W} × ${FF.h} mm, with a ${sp} mm spine.`);
+  } catch (err) { status("The cover could not be made. Try Proof quality, which needs less memory, or close other tabs and try again."); }
+  btn.disabled = false; render();
 };
-$("savePdf").onclick = async () => { if (pdfBlob && await offer("Scrapbook for Liz.pdf", pdfBlob)) status("Saved the PDF."); };
+$("ff-spine").addEventListener("input", ev => { state.x.spine = ev.target.value; ffInfo(); save(); });
+$("savePdf").onclick = async () => { if (pdfBlob && await offer(pdfName, pdfBlob)) status("Saved the PDF."); };
 const toDataUrl = blob => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(blob); });
 $("backup").onclick = async () => {
   status("Collecting texts and photos");
@@ -1035,7 +1107,7 @@ function start(data) {
   if (s.closing && !s.closing.sample) delete state.closing.sample;
   if (s.intro && !s.intro.sample) delete state.intro.sample;
   if ((s.v | 0) < 4 && state.cover.name === "Elizabeth") state.cover.name = "Liz";
-  $("x-size").value = state.x.size; $("x-dpi").value = state.x.dpi; $("x-bleed").checked = !!state.x.bleed; $("x-blank").checked = !!state.x.blank;
+  $("x-size").value = state.x.size; $("x-dpi").value = state.x.dpi; $("x-bleed").checked = !!state.x.bleed; $("x-blank").checked = !!state.x.blank; $("ff-spine").value = state.x.spine || "";
   tabs(); fill();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
 }
