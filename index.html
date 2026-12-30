@@ -574,7 +574,7 @@ function messagePage(c, e, o) {
 // A long message runs on over the next pages instead of shrinking below a comfortable reading size.
 // Without a photo it starts on the left page and ends on the right. With a photo it keeps the photo spread and takes one more spread.
 // Either way a friend always fills whole spreads, so every photo stays on a left page.
-const FLOW_BELOW = 15, CONT = { label: MT + 9, rule: MT + 28, text: MT + 50 };
+const FLOW_BELOW = 15, CONT = { text: MT - 8 };   // a page that carries on has no heading: its first line starts at the top margin
 const mctx = document.createElement("canvas").getContext("2d");
 function onePageSize(e) {
   const text = e.message.trim(), n = words(text), pre = n <= 20 ? "italic 400 " : "400 ", h = ((e.song || e.artist) ? TEXT_END : MB) - HEAD.text;
@@ -611,7 +611,6 @@ const kindsOf = e => { if (e.kind) return e.kind === "intro" && state.cover.on ?
 function flowPage(c, e, o, n) {
   const f = flowOf(e); if (!f) return messagePage(c, e, o);
   if (n === 0) head(c, e, o);
-  else { txt(c, e.name ? e.name + ", continued" : "Continued", ML, CONT.label, "400 ", 12.5, SANS, T.muted, "left", 1, .6); rule(c, ML, MR, CONT.rule); }
   const lh = f.size * 1.32, top = f.areas[n][0];
   c.font = `400 ${f.size}px ${SERIF}`; c.fillStyle = T.ink; c.textAlign = "left";
   (f.pages[n] || []).forEach((ln, i) => c.fillText(ln, ML, top + (i + 1) * lh - f.size * .3));
