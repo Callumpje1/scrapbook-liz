@@ -200,6 +200,7 @@ progress{width:100%;height:10px;accent-color:var(--accent)}
     <button id="makePdf" class="primary">Make PDF</button>
     <button id="savePdf" hidden>Save PDF</button>
     <button id="backup">Save backup file</button>
+    <button id="backupText">Save backup without photos</button>
     <button id="restore">Open backup file</button>
     <input type="file" id="restoreFile" accept=".json,application/json" hidden>
   </div>
@@ -1100,6 +1101,11 @@ $("backup").onclick = async () => {
   for (const e of [state.cover, ...state.entries, state.makers, state.closing]) if (e.hasPhoto) { const b = await getBlob(e.id); if (b) photos[e.id] = await toDataUrl(b); }
   const data = new Blob([JSON.stringify({ app: "scrapbook-liz", v: 6, state: clean(), photos })], { type: "application/json" });
   if (await offer("Scrapbook for Liz backup.json", data)) status("Backup saved. It holds the texts and the photos, so keep it somewhere private.");
+};
+// The same file without any picture data: texts, order and styles only, safe to share for a check of the book.
+$("backupText").onclick = async () => {
+  const data = new Blob([JSON.stringify({ app: "scrapbook-liz", v: 6, textOnly: true, state: clean(), photos: {} })], { type: "application/json" });
+  if (await offer("Scrapbook for Liz texts only.json", data)) status("Saved without photos. It holds the texts and the order of the book, no pictures.");
 };
 $("restore").onclick = () => $("restoreFile").click();
 $("restoreFile").addEventListener("change", async ev => {
