@@ -665,7 +665,7 @@ PAGES.cover = {
     }
     // title and subtitle share their two baselines with the two kanji; the lower one sits on the bottom margin
     const b2 = MB - 4.5, b1 = b2 - 40;
-    field(c, o, e.name, "Title", "300 ", SERIF, 82, 36, 390, ML, b1, "left", T.ink, .02);
+    field(c, o, e.name, "Title", "300 ", SERIF, 64, 36, 390, ML, b1, "left", T.ink, .02);
     const sub = e.message.trim().replace(/\s*\n\s*/g, " ");
     if (sub || !o.final) { const t = sub || "Subtitle"; txt(c, t, ML, b2, "400 ", fit(c, t, "400 ", SERIF, 20, 12, 390), SERIF, T.muted, "left", sub ? 1 : .38, 1); }
     c.font = '34px "Koki Mincho","Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif'; c.fillStyle = T.accent; c.textAlign = "right";
