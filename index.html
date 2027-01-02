@@ -599,6 +599,15 @@ function paginate(lines, areas, lh) {
   while (i < lines.length && !lines[i]) i++;
   return { pages, ok: i >= lines.length };
 }
+// Fill the pages evenly. Filling each page to the foot could leave the last one with a line or two, or with nothing but the song.
+// Every page but the last takes its share of the lines; the last keeps its full room, so nothing that fitted stops fitting.
+function balance(lines, areas, lh) {
+  const caps = areas.map(([top, bottom]) => Math.floor((bottom - top) / lh)), room = caps.reduce((a, b) => a + b, 0);
+  const share = Math.min(1, lines.length / room), last = areas.length - 1;
+  const even = areas.map(([top, bottom], i) => i < last ? [top, top + Math.ceil(caps[i] * share) * lh + .01] : [top, bottom]);
+  const p = paginate(lines, even, lh);
+  return p.ok && p.pages.every(pg => pg.length) ? p : null;
+}
 function flowOf(e) {
   if (!e || e.kind) return null;
   const text = e.message.trim(); if (!text || onePageSize(e) >= FLOW_BELOW) return null;
@@ -606,6 +615,7 @@ function flowOf(e) {
   const areas = e.hasPhoto ? [[HEAD.text, MB], [CONT.text, MB], [CONT.text, end]] : [[HEAD.text, MB], [CONT.text, end]];
   let size = Math.min(24, Math.max(13, 24 + (e.adj || 0) * 2)), p;
   for (;; size -= 1) { mctx.font = `400 ${size}px ${SERIF}`; p = paginate(wrap(mctx, text, MR - ML), areas, size * 1.32); if (p.ok || size <= 12) break; }
+  if (p.ok) p = balance(wrap(mctx, text, MR - ML), areas, size * 1.32) || p;
   return { size, areas, pages: p.pages, ok: p.ok, kinds: areas.map((a, i) => "flow" + i) };
 }
 const kindsOf = e => { if (e.kind) return e.kind === "intro" && state.cover.on ? ["blank", "photo"] : ["photo"]; const f = flowOf(e); return f ? (e.hasPhoto ? ["photo", ...f.kinds] : f.kinds) : ["photo", "msg"]; };
